@@ -7,7 +7,9 @@ type History = {
   redo: CodeSnapshot[];
 }
 
-export const useCodeHistory = (completedIntroIndex: number | null, intro: readonly ImageOrText[]) => {
+const countItems = (contents: EditableCodeLine[]) => contents.filter((line) => typeof line !== 'string').length
+
+export const useCodeHistory = (completedIntroIndex: number | null, intro: readonly ImageOrText[], disableItemsEdit: boolean) => {
   const [edits, setEdits] = useState<Record<number, EditableCodeLine[]>>({})
   const histories = useRef<Record<number, History>>({})
 
@@ -29,8 +31,11 @@ export const useCodeHistory = (completedIntroIndex: number | null, intro: readon
 
   const restore = (index: number, direction: keyof History, current: CodeSnapshot) => {
     const history = histories.current[index]
-    const snapshot = history?.[direction].pop()
+    const snapshot = history?.[direction].at(-1)
     if (!history || !snapshot) return undefined
+    if (disableItemsEdit && countItems(snapshot.contents) < countItems(current.contents)) return undefined
+
+    history[direction].pop()
 
     const reverse = direction === 'undo' ? 'redo' : 'undo'
     history[reverse].push(current)

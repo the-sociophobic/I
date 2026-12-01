@@ -10,7 +10,6 @@ type Props = {
   row: number;
   active: boolean;
   typing: boolean;
-  firstShown: boolean;
   wrap: boolean;
   onFocus: () => void;
   onEdit: (value: string, previousCaret: CodeCaret, selectionStart: number) => void;
@@ -21,7 +20,7 @@ type Props = {
 }
 
 export default function CodeRow({
-  line, row, active, typing, firstShown, wrap, onFocus, onEdit, moveCaret, insertText, onTextKey, onEmbeddedKey,
+  line, row, active, typing, wrap, onFocus, onEdit, moveCaret, insertText, onTextKey, onEmbeddedKey,
 }: Props) {
   const isText = typeof line === 'string'
   const comment = isText && line.trimStart().startsWith('//')
@@ -100,7 +99,7 @@ export default function CodeRow({
             )
           })}
           {line.type === 'img' ? (
-            <CodeImage key={line.src} image={line} firstShown={firstShown} alt={`Image on line ${row + 1}`} />
+            <CodeImage key={line.src} image={line} alt={`Image on line ${row + 1}`} />
           ) : line.link ? (
             <a
               className='lev-code__link-button'

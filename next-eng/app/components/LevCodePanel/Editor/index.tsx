@@ -12,8 +12,8 @@ type Props = {
   filename: string;
   contents: EditableCodeLine[];
   typing: boolean;
-  firstShown: boolean;
   wrap: boolean;
+  disableItemsEdit: boolean;
   focus: boolean;
   focusAtEnd: boolean;
   caretLineNumber: number;
@@ -22,7 +22,7 @@ type Props = {
 }
 
 
-export default function LevCodeEditor({ filename, contents, typing, firstShown, wrap, focus, focusAtEnd, caretLineNumber, onEdit, onHistory }: Props) {
+export default function LevCodeEditor({ filename, contents, typing, wrap, disableItemsEdit, focus, focusAtEnd, caretLineNumber, onEdit, onHistory }: Props) {
   const lines = contents.length ? contents : ['']
   const [activeRow, setActiveRow] = useState<number | null>(null)
   const editor = useRef<HTMLDivElement>(null)
@@ -124,6 +124,7 @@ export default function LevCodeEditor({ filename, contents, typing, firstShown, 
   const onEmbeddedKey = (event: KeyboardEvent<HTMLElement>, row: number, side: number) => {
     if (side === 1 && (event.key === 'Delete' || event.key === 'Backspace')) {
       event.preventDefault()
+      if (disableItemsEdit) return
       const caret = row < lastRow
         ? { row, column: 0 }
         : { row: Math.max(0, row - 1), column: Infinity }
@@ -173,7 +174,6 @@ export default function LevCodeEditor({ filename, contents, typing, firstShown, 
           row={row}
           active={row === (typing ? lastRow : activeRow)}
           typing={typing}
-          firstShown={firstShown}
           wrap={wrap}
           onFocus={() => setActiveRow(row)}
           onEdit={(value, previousCaret, selectionStart) => {

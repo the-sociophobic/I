@@ -1,7 +1,6 @@
 'use client'
 
 import { useId, useMemo, useState, type CSSProperties } from 'react'
-import { useFirstShown } from '../useFirstShown'
 import LevCodeTabs from './Tabs'
 import LevCodeEditor from './Editor'
 import { useCodeTyping } from './useCodeTyping'
@@ -21,11 +20,11 @@ type Props = {
   height?: number;
   fontSize?: number;
   className?: string;
+  disableItemsEdit?: boolean;
 }
 
-export default function LevCodePanel({ files, initialTab = 0, caretLineNumber = 1, typed = false, focus = false, wrap = true, height, fontSize, className }: Props) {
+export default function LevCodePanel({ files, initialTab = 0, caretLineNumber = 1, typed = false, focus = false, wrap = true, height, fontSize, className, disableItemsEdit = false }: Props) {
   const id = useId()
-  const { ref: panel, firstShown } = useFirstShown(files.length > 0)
   const [selected, setSelected] = useState<number | null>(null)
   const tabs = files.slice(0, 3)
   const introIndex = tabs[initialTab] ? initialTab : 0
@@ -34,7 +33,9 @@ export default function LevCodePanel({ files, initialTab = 0, caretLineNumber = 
   const typedLength = useCodeTyping(multipliers, typed)
   const introPending = typed && typedLength < multipliers.length
   const introCompleted = typed && !introPending
-  const { edits, edit, restore } = useCodeHistory(introCompleted && multipliers.length > 0 ? introIndex : null, intro)
+  const { edits, edit, restore } = useCodeHistory(
+    introCompleted && multipliers.length > 0 ? introIndex : null, intro, disableItemsEdit,
+  )
 
   const activeIndex = selected !== null && tabs[selected] ? selected : introIndex
   const active = tabs[activeIndex]
@@ -46,7 +47,6 @@ export default function LevCodePanel({ files, initialTab = 0, caretLineNumber = 
     : edits[activeIndex] ?? getEditableCodeLines(active.contents)
   return (
     <section
-      ref={panel}
       className={className ? `lev-code ${className}` : 'lev-code'}
       aria-label='Code preview'
       data-intro-complete={introCompleted}
@@ -80,8 +80,8 @@ export default function LevCodePanel({ files, initialTab = 0, caretLineNumber = 
           filename={active.name}
           contents={contents}
           typing={typing}
-          firstShown={firstShown}
           wrap={wrap}
+          disableItemsEdit={disableItemsEdit}
           focus={focus && !introPending && selected === null}
           focusAtEnd={typed && activeIndex === introIndex}
           caretLineNumber={caretLineNumber}

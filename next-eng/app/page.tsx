@@ -68,7 +68,7 @@ const projects: CodeFile[] = [
   {
     name: 'Fabriq',
     contents: [
-      '// E-commerce store with 3D interface (in browser)',
+      '// E-commerce platfotm with 3D interface (in browser)',
       '',
       'In 2023 I worked as a Web3D developer on NDA project. I made 3D visualization of 10k+ items. Wrote a lot of custom shaders and optimisations',
       'All in all it looked like Assassin\'s Creed Animus))',
@@ -101,6 +101,7 @@ export default function LevPage() {
                 files={[project]}
                 fontSize={17}
                 className='mb-5'
+                disableItemsEdit
               />
             ))}
           </div>
