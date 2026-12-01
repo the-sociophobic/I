@@ -3,8 +3,8 @@
 @import 'bootstrap/scss/mixins/breakpoints'
 
 .lev-code
+  --tab-accent: #e6ce55
   --row-height: 1.5em
-  --visible-rows: 8
   --code-font-size: 25px
   --gutter: 7ch
   position: relative
@@ -13,6 +13,13 @@
   // border-top: clamp(5px, 1.2vh, 16px) solid #000000
   background: #2d2955
   color: #b9afe9
+
+  &--intro
+    --code-editor-height: calc(var(--row-height) * 8)
+
+  &--intro, &[data-fixed-height='true']
+    --code-editor-overflow: auto
+    --code-editor-bottom-padding: 0
 
   &__path
     -webkit-user-select: none
@@ -29,13 +36,12 @@
       margin: 0 .2em
 
   &__panel:focus-visible
-    outline: 2px solid #e6ce55
+    outline: 2px solid var(--tab-accent)
     outline-offset: -2px
 
 @include media-breakpoint-down(md)
-  .lev-code
-    --visible-rows: 10
-    // --code-font-size: 20px
+  .lev-code--intro
+    --code-editor-height: calc(var(--row-height) * 10)
 
 @include media-breakpoint-down(sm)
   .lev-code

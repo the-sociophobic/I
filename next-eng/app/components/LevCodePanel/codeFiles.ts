@@ -1,6 +1,7 @@
 export type ImageOrText = string
-  | { type: 'img'; src: string; maxWidth?: string; speed?: number }
+  | { type: 'img'; src: string; maxWidth?: string; speed?: number; appearPixelated?: boolean }
   | { type: 'text'; text: string; speed?: number }
+  | { type: 'button'; title: string; link?: string; newTab?: boolean }
 
 export type EditableCodeLine = Exclude<ImageOrText, { type: 'text' }>
 export type CodeCaret = { row: number; column: number }
@@ -22,7 +23,7 @@ export const getEditableCodeLines = (contents: readonly ImageOrText[]): Editable
 export const getTypingMultipliers = (lines: readonly ImageOrText[]): number[] =>
   lines.flatMap<number>((line) => {
     const stepCount = typeof line === 'string' ? line.length + 1 : line.type === 'text' ? line.text.length + 1 : 1
-    const speed = typeof line === 'string' ? 1 : line.speed ?? 1
+    const speed = typeof line === 'string' || line.type === 'button' ? 1 : line.speed ?? 1
     const intervalMultiplier = Number.isFinite(speed) && speed > 0 ? 1 / speed : 1
     return Array.from({ length: stepCount }, () => intervalMultiplier)
   })
@@ -30,7 +31,7 @@ export const getTypingMultipliers = (lines: readonly ImageOrText[]): number[] =>
 export const getTypedLines = (lines: readonly ImageOrText[], length: number): EditableCodeLine[] => {
   const visible: EditableCodeLine[] = []
   for (const line of lines) {
-    if (typeof line !== 'string' && line.type === 'img') {
+    if (typeof line !== 'string' && line.type !== 'text') {
       if (length < 1) break
       visible.push(line)
       length -= 1

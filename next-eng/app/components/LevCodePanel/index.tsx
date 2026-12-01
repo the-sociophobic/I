@@ -1,6 +1,7 @@
 'use client'
 
-import { useId, useMemo, useState } from 'react'
+import { useId, useMemo, useState, type CSSProperties } from 'react'
+import { useFirstShown } from '../useFirstShown'
 import LevCodeTabs from './Tabs'
 import LevCodeEditor from './Editor'
 import { useCodeTyping } from './useCodeTyping'
@@ -17,10 +18,14 @@ type Props = {
   typed?: boolean;
   focus?: boolean;
   wrap?: boolean;
+  height?: number;
+  fontSize?: number;
+  className?: string;
 }
 
-export default function LevCodePanel({ files, initialTab = 0, caretLineNumber = 1, typed = false, focus = false, wrap = true }: Props) {
+export default function LevCodePanel({ files, initialTab = 0, caretLineNumber = 1, typed = false, focus = false, wrap = true, height, fontSize, className }: Props) {
   const id = useId()
+  const { ref: panel, firstShown } = useFirstShown(files.length > 0)
   const [selected, setSelected] = useState<number | null>(null)
   const tabs = files.slice(0, 3)
   const introIndex = tabs[initialTab] ? initialTab : 0
@@ -40,7 +45,17 @@ export default function LevCodePanel({ files, initialTab = 0, caretLineNumber = 
     ? getTypedLines(intro, typedLength)
     : edits[activeIndex] ?? getEditableCodeLines(active.contents)
   return (
-    <section className='lev-code' aria-label='Code preview' data-intro-complete={introCompleted}>
+    <section
+      ref={panel}
+      className={className ? `lev-code ${className}` : 'lev-code'}
+      aria-label='Code preview'
+      data-intro-complete={introCompleted}
+      data-fixed-height={height !== undefined}
+      style={{
+        '--code-editor-height': height === undefined ? undefined : `calc(var(--row-height) * ${height})`,
+        '--code-font-size': fontSize === undefined ? undefined : `${fontSize}px`,
+      } as CSSProperties}
+    >
       <LevCodeTabs
         id={id}
         tabs={tabs}
@@ -65,6 +80,7 @@ export default function LevCodePanel({ files, initialTab = 0, caretLineNumber = 
           filename={active.name}
           contents={contents}
           typing={typing}
+          firstShown={firstShown}
           wrap={wrap}
           focus={focus && !introPending && selected === null}
           focusAtEnd={typed && activeIndex === introIndex}

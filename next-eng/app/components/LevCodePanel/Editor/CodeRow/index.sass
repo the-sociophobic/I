@@ -9,7 +9,7 @@
     min-height: var(--row-height)
     color: #a2ffff
 
-    &[data-image-editable='true']
+    &[data-embedded-editable='true']
       cursor: text
 
     &[data-active='true']
@@ -86,11 +86,16 @@
       height: 1em
       background: #f9d30b
 
-  &__image
+  &__embedded
     display: flex
     padding-inline: .2em
 
-    img
+    &[data-embedded-type='button'] > .lev-code__embedded-caret,
+    > span.lev-code__embedded-caret
+      flex-basis: 0
+      min-width: 0
+
+    > img
       order: 1
       min-width: 0
       display: block
@@ -98,7 +103,39 @@
       max-height: 6em
       object-fit: contain
 
-  &__image-caret
+  &__pixelated-image
+    order: 1
+    min-width: 0
+
+    img
+      max-height: 6em
+      object-fit: contain
+
+    &[data-relative-width='true']
+      img
+        max-height: none
+
+  &__link-button
+    order: 1
+    align-self: start
+    display: block
+    padding: 0 2ch
+    border: 0
+    font: inherit
+    background: var(--tab-accent)
+    color: #000
+    line-height: var(--row-height)
+    text-decoration: none
+
+    &:disabled
+      opacity: .5
+      cursor: not-allowed
+
+    &:focus-visible
+      outline: 2px solid currentColor
+      outline-offset: -3px
+
+  &__embedded-caret
     flex: 0 0 .45em
     position: relative
     padding: 0
@@ -121,7 +158,7 @@
         background: #f9d30b
 
 @media (prefers-reduced-motion: no-preference)
-  .lev-code__image-caret:focus::after
+  .lev-code__embedded-caret:focus::after
     animation: lev-image-caret-blink 1s step-end infinite
 
 @keyframes lev-image-caret-blink

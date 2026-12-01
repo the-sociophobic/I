@@ -1,6 +1,7 @@
 import type { KeyboardEvent } from 'react'
 
 import type { CodeCaret, EditableCodeLine } from '../../codeFiles'
+import CodeImage from '../CodeImage'
 
 import './index.sass'
 
@@ -9,17 +10,18 @@ type Props = {
   row: number;
   active: boolean;
   typing: boolean;
+  firstShown: boolean;
   wrap: boolean;
   onFocus: () => void;
   onEdit: (value: string, previousCaret: CodeCaret, selectionStart: number) => void;
   moveCaret: (caret: CodeCaret) => void;
   insertText: (input: HTMLTextAreaElement, text: string) => void;
   onTextKey: (event: KeyboardEvent<HTMLTextAreaElement>) => void;
-  onImageKey: (event: KeyboardEvent<HTMLButtonElement>, side: number) => void;
+  onEmbeddedKey: (event: KeyboardEvent<HTMLElement>, side: number) => void;
 }
 
 export default function CodeRow({
-  line, row, active, typing, wrap, onFocus, onEdit, moveCaret, insertText, onTextKey, onImageKey,
+  line, row, active, typing, firstShown, wrap, onFocus, onEdit, moveCaret, insertText, onTextKey, onEmbeddedKey,
 }: Props) {
   const isText = typeof line === 'string'
   const comment = isText && line.trimStart().startsWith('//')
@@ -29,13 +31,13 @@ export default function CodeRow({
       className='lev-code__row'
       role='presentation'
       data-active={active}
-      data-image-editable={!isText && !typing}
+      data-embedded-editable={!isText && !typing}
       onClick={!isText && !typing ? (event) => {
-        if (event.button !== 0 || (event.target instanceof Element && event.target.closest('button'))) return
-        const image = event.currentTarget.querySelector('img')
-        if (!image) return
+        if (event.button !== 0 || (event.target instanceof Element && event.target.closest('button, a'))) return
+        const item = event.currentTarget.querySelector('img, .lev-code__link-button')
+        if (!item) return
 
-        const bounds = image.getBoundingClientRect()
+        const bounds = item.getBoundingClientRect()
         moveCaret({ row, column: Number(event.clientX >= bounds.left + bounds.width / 2) })
       } : undefined}
     >
@@ -74,23 +76,45 @@ export default function CodeRow({
           )}
         </div>
       ) : (
-        <div className='lev-code__image'>
-          {[0, 1].map((side) => (
-            <button
-              type='button'
-              key={side}
-              className='lev-code__image-caret'
-              data-row={row}
-              data-column={side}
-              disabled={typing}
-              aria-label={`Line ${row + 1}, ${side ? 'after' : 'before'} image`}
-              onFocus={onFocus}
-              onClick={() => moveCaret({ row, column: side })}
-              onKeyDown={(event) => onImageKey(event, side)}
-            />
-          ))}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={line.src} alt={`Image on line ${row + 1}`} draggable={false} style={{ maxWidth: line.maxWidth }} />
+        <div className='lev-code__embedded' data-embedded-type={line.type}>
+          {[0, 1].map((side) => {
+            const caretProps = {
+              className: 'lev-code__embedded-caret',
+              'data-row': row,
+              'data-column': side,
+              'aria-label': `Line ${row + 1}, ${side ? 'after' : 'before'} ${line.type === 'img' ? 'image' : 'link'}`,
+              onFocus,
+              onKeyDown: (event: KeyboardEvent<HTMLElement>) => onEmbeddedKey(event, side),
+            }
+
+            return line.type === 'img' && line.appearPixelated ? (
+              <span key={side} {...caretProps} role='group' tabIndex={typing ? undefined : -1} />
+            ) : (
+              <button
+                key={side}
+                {...caretProps}
+                type='button'
+                disabled={typing}
+                onClick={() => moveCaret({ row, column: side })}
+              />
+            )
+          })}
+          {line.type === 'img' ? (
+            <CodeImage key={line.src} image={line} firstShown={firstShown} alt={`Image on line ${row + 1}`} />
+          ) : line.link ? (
+            <a
+              className='lev-code__link-button'
+              href={line.link}
+              target={line.newTab ? '_blank' : undefined}
+              rel={line.newTab ? 'noopener noreferrer' : undefined}
+            >
+              {line.title}
+            </a>
+          ) : (
+            <button type='button' className='lev-code__link-button' disabled>
+              {line.title}
+            </button>
+          )}
         </div>
       )}
     </div>

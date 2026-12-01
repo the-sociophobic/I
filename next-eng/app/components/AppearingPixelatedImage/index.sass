@@ -1,0 +1,15 @@
+.appearing-pixelated-image
+  position: relative
+
+  > img
+    display: block
+    width: 100%
+    height: auto
+    clip-path: inset(0 0 calc(100% - var(--reveal-progress, 0%)) 0)
+
+  > canvas
+    position: absolute
+    inset: calc(-1 * var(--pixel-canvas-padding))
+    width: calc(100% + 2 * var(--pixel-canvas-padding))
+    height: calc(100% + 2 * var(--pixel-canvas-padding))
+    pointer-events: none
