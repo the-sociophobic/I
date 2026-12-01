@@ -4,29 +4,31 @@
 @import 'bootstrap/scss/variables'
 @import 'bootstrap/scss/mixins/breakpoints'
 
-.lev
+:root
   --container-width: 100%
   --container-padding: .75rem
   --title-size: clamp(36px, min(10vw, 8vh), 60px)
-  --title-line-height: var(--title-size)
-  --lev-gradient: radial-gradient(ellipse at calc((100% - var(--container-width)) / 2 + var(--container-padding) + var(--title-size) * .195) 25%, #a0bdd3 0%, #aeade3 45%, var(--page-chrome-color) 92%)
-  width: 100%
-  overflow-x: clip
-  isolation: isolate
-  color: #050408
-
-  &::before
-    content: ''
-    position: fixed
-    z-index: -1
-    inset: 0
-    min-height: 100lvh
-    background: var(--lev-gradient)
-    pointer-events: none
 
   @each $breakpoint, $width in $container-max-widths
     @include media-breakpoint-up($breakpoint)
       --container-width: #{math.min($width, 768px)}
+
+.page-gradient
+  position: fixed
+  inset: 0
+  z-index: -1
+  pointer-events: none
+  background: radial-gradient(ellipse at calc((100% - var(--container-width)) / 2 + var(--container-padding) + var(--title-size) * .195) 25%, #a0bdd3 0%, #aeade3 45%, #dec8f7 92%)
+
+  @media (hover: none) and (pointer: coarse)
+    mask-image: linear-gradient(to bottom, transparent, #000 100px)
+
+.lev
+  --title-line-height: var(--title-size)
+  width: 100%
+  overflow-x: clip
+  isolation: isolate
+  color: #050408
 
   &__section
     display: flex
@@ -58,20 +60,20 @@
     &--top-padding
       padding-block: max(20svh, env(safe-area-inset-top)) max(4svh, env(safe-area-inset-bottom))
 
-@media (hover: none) and (pointer: coarse)
-  .lev
-    --gradient-edge-fade: 70px
-
-    &::before
-      mask-image: linear-gradient(to bottom, transparent, #000 var(--gradient-edge-fade), #000 calc(100% - var(--gradient-edge-fade)), transparent)
-      mask-size: 100% 100dvh
-      mask-repeat: no-repeat
-
-    &::after
-      content: ''
-      position: fixed
-      z-index: -2
-      inset: 0 0 auto
-      height: max(var(--gradient-edge-fade), env(safe-area-inset-top))
-      background-color: #adaede
-      pointer-events: none
+// @media (hover: none) and (pointer: coarse)
+//   .lev
+//     --gradient-edge-fade: 70px
+//
+//     &::before
+//       mask-image: linear-gradient(to bottom, transparent, #000 var(--gradient-edge-fade), #000 calc(100% - var(--gradient-edge-fade)), transparent)
+//       mask-size: 100% 100dvh
+//       mask-repeat: no-repeat
+//
+//     &::after
+//       content: ''
+//       position: fixed
+//       z-index: -2
+//       inset: 0 0 auto
+//       height: max(var(--gradient-edge-fade), env(safe-area-inset-top))
+//       background-color: #adaede
+//       pointer-events: none
