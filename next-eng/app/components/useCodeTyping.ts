@@ -9,12 +9,13 @@ const REVEAL_DURATION_MS = 200
 const TYPING_PAUSE_MS = 300
 
 
-export const useCodeTyping = (intro: string, enabled: boolean) => {
+export const useCodeTyping = (multipliers: readonly number[], enabled: boolean) => {
   const loaded = useSiteLoaded()
   const [typedLength, setTypedLength] = useState(0)
 
   useEffect(() => {
-    if (!enabled || !loaded || !intro) return
+    const lengthToType = multipliers.length
+    if (!enabled || !loaded || !lengthToType) return
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const baseInterval = 1000 / CHARS_PER_SEC
@@ -22,19 +23,22 @@ export const useCodeTyping = (intro: string, enabled: boolean) => {
     let length = 0
     let timer: number
 
+    const intervalForStep = (step: number) => (baseInterval + Math.random() * randomInterval) * multipliers[step]
+
     const typeNextCharacter = () => {
-      length = reducedMotion ? intro.length : length + 1
+      length = reducedMotion ? lengthToType : length + 1
       setTypedLength(length)
 
-      if (length < intro.length) {
-        const interval = baseInterval + Math.random() * randomInterval
-        timer = window.setTimeout(typeNextCharacter, interval)
+      if (length < lengthToType) {
+        timer = window.setTimeout(typeNextCharacter, intervalForStep(length))
       }
     }
 
-    timer = window.setTimeout(typeNextCharacter, reducedMotion ? 0 : REVEAL_DURATION_MS + TYPING_PAUSE_MS)
+    const initialDelay = REVEAL_DURATION_MS + TYPING_PAUSE_MS
+    const firstInterval = multipliers[0] === 1 ? 0 : intervalForStep(0)
+    timer = window.setTimeout(typeNextCharacter, reducedMotion ? 0 : initialDelay + firstInterval)
     return () => window.clearTimeout(timer)
-  }, [enabled, intro, loaded])
+  }, [enabled, multipliers, loaded])
 
   return typedLength
 }

@@ -1,26 +1,34 @@
 import type { Metadata } from 'next'
 import 'bootstrap/dist/css/bootstrap-grid.css'
 import LevCodePanel from './components/LevCodePanel'
-import LevFrog from './components/LevFrog'
 import LevPanelReveal from './components/LevPanelReveal'
 import './index.sass'
+import { CodeFile, ImageOrText } from './components/codeFiles'
 
 export const metadata: Metadata = {
   title: 'Lev Vasilev',
 }
 
-const files = [
+const files: CodeFile[] = [
   {
     name: 'index.ts',
-    contents: `// I develop state of art apps`
+    contents: [
+      '// I develop state of art apps',
+      { type: 'text', text: '', speed: .2 },
+      { type: 'text', text: '', speed: .2 },
+      { type: 'text', text: '', speed: .2 },
+      { type: 'img', src: '/greenfrog.png', maxWidth: '100px' }
+    ]
   },
 ]
 
-const projectFiles = [
-  [{ name: 'kiss-graph.com', contents: '' }],
-  [{ name: 'Layout3d', contents: '' }],
-  [{ name: 'Fabriq', contents: '' }],
-  [{ name: 'Artists UBI', contents: '' }],
+const demoContents: ImageOrText[] = ['// Test line', { type: 'img', src: '/greenfrog.png', maxWidth: '100px' }, '// Test line']
+
+const projectFiles: CodeFile[][] = [
+  [{ name: 'kiss-graph.com', contents: demoContents }],
+  [{ name: 'Layout3d', contents: demoContents }],
+  [{ name: 'Fabriq', contents: demoContents }],
+  [{ name: 'Artists UBI', contents: demoContents }],
 ]
 
 export default function LevPage() {
@@ -31,7 +39,7 @@ export default function LevPage() {
           <h1 className='lev__title' id='lev-title'><span>I’m</span> Lev Vasilev</h1>
           <LevPanelReveal>
             <LevCodePanel files={files} typed focus />
-            <LevFrog bottom={10} right={10} />
+            {/* <LevFrog bottom={10} right={10} /> */}
           </LevPanelReveal>
         </div>
       </section>

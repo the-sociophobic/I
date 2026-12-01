@@ -1,14 +1,14 @@
 'use client'
 
-import { useId, useState } from 'react'
+import { useId, useMemo, useState } from 'react'
 import LevCodeTabs from './LevCodeTabs'
 import LevCodeEditor from './LevCodeEditor'
 import { useCodeTyping } from './useCodeTyping'
+import { useCodeHistory } from './useCodeHistory'
+import { getEditableCodeLines, getTypedLines, getTypingMultipliers, normalizeCodeLines, type CodeFile } from './codeFiles'
 
 import './LevCodePanel.sass'
 
-
-export type CodeFile = { name: string; contents: string }
 
 type Props = {
   files: CodeFile[];
@@ -16,17 +16,19 @@ type Props = {
   caretLineNumber?: number;
   typed?: boolean;
   focus?: boolean;
+  wrap?: boolean;
 }
 
-export default function LevCodePanel({ files, initialTab = 0, caretLineNumber = 1, typed = false, focus = false }: Props) {
+export default function LevCodePanel({ files, initialTab = 0, caretLineNumber = 1, typed = false, focus = false, wrap = true }: Props) {
   const id = useId()
   const [selected, setSelected] = useState<number | null>(null)
-  const [edits, setEdits] = useState<Record<number, string>>({})
+  const { edits, edit, restore } = useCodeHistory()
   const tabs = files.slice(0, 3)
   const introIndex = tabs[initialTab] ? initialTab : 0
-  const intro = tabs[introIndex]?.contents.replace(/\r\n/g, '\n') ?? ''
-  const typedLength = useCodeTyping(intro, typed)
-  const introPending = typed && typedLength < intro.length
+  const intro = useMemo(() => normalizeCodeLines(files[introIndex]?.contents ?? []), [files, introIndex])
+  const multipliers = useMemo(() => getTypingMultipliers(intro), [intro])
+  const typedLength = useCodeTyping(multipliers, typed)
+  const introPending = typed && typedLength < multipliers.length
 
   const activeIndex = selected !== null && tabs[selected] ? selected : introIndex
   const active = tabs[activeIndex]
@@ -34,8 +36,8 @@ export default function LevCodePanel({ files, initialTab = 0, caretLineNumber = 
 
   const typing = introPending && activeIndex === introIndex
   const contents = typing
-    ? intro.slice(0, typedLength)
-    : (edits[activeIndex] ?? active.contents).replace(/\r\n/g, '\n')
+    ? getTypedLines(intro, typedLength)
+    : edits[activeIndex] ?? getEditableCodeLines(active.contents)
   return (
     <section className='lev-code' aria-label='Code preview' data-intro-complete={typed && !introPending}>
       <LevCodeTabs
@@ -62,10 +64,12 @@ export default function LevCodePanel({ files, initialTab = 0, caretLineNumber = 
           filename={active.name}
           contents={contents}
           typing={typing}
+          wrap={wrap}
           focus={focus && !introPending && selected === null}
           focusAtEnd={typed && activeIndex === introIndex}
           caretLineNumber={caretLineNumber}
-          onEdit={(value) => setEdits((previous) => ({ ...previous, [activeIndex]: value }))}
+          onEdit={(value, caret) => edit(activeIndex, { contents, caret }, value)}
+          onHistory={(direction, caret) => restore(activeIndex, direction, { contents, caret })}
         />
       </div>
     </section>

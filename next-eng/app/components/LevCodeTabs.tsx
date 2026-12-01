@@ -1,10 +1,10 @@
-import type { CodeFile } from './LevCodePanel'
+import { getEditableCodeLines, type CodeFile, type EditableCodeLine } from './codeFiles'
 
 type Props = {
   id: string;
   tabs: CodeFile[];
   activeIndex: number;
-  edits: Record<number, string>;
+  edits: Record<number, EditableCodeLine[]>;
   onSelect: (index: number) => void;
 }
 
@@ -42,7 +42,7 @@ export default function LevCodeTabs({ id, tabs, activeIndex, edits, onSelect }: 
             {file.name.endsWith('.json') ? '{ }' : 'TS'}
           </span>
           <span className='lev-code__filename'>{file.name}</span>
-          {edits[index] !== undefined && edits[index] !== file.contents.replace(/\r\n/g, '\n') && (
+          {edits[index] !== undefined && JSON.stringify(edits[index]) !== JSON.stringify(getEditableCodeLines(file.contents)) && (
             <span className='lev-code__dirty' role='img' aria-label='Modified' />
           )}
         </button>

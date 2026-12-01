@@ -93,102 +93,149 @@
     outline-offset: -2px
 
   &__editor
-    position: relative
+    --gutter-background: #28264f
+    background: linear-gradient(to right, var(--gutter-background) var(--gutter), transparent var(--gutter))
     height: calc(var(--row-height) * var(--visible-rows))
-    font-size: var(--code-font-size)
     overflow: auto
+    font: var(--code-font-size)/var(--row-height) Menlo, Monaco, "Courier New", monospace
+    font-variant-ligatures: none
+    tab-size: 2
 
-  &__lines
+  &__row
     display: grid
     grid-template-columns: var(--gutter) minmax(0, 1fr)
-    min-height: 100%
-    font: var(--code-font-size)/var(--row-height) Menlo, Monaco, "Courier New", monospace
+    min-height: var(--row-height)
+    color: #a2ffff
 
-  &__numbers
-    padding-right: 2ch
-    background: #28264f
+    &[data-image-editable='true']
+      cursor: text
+
+    &[data-active='true']
+      background: #1f1d41
+
+      .lev-code__number
+        background: #211e40
+        color: #c7c7c7
+
+  &__number
+    padding-inline-end: 2ch
+    background: var(--gutter-background)
     color: #9d8fe0
     text-align: right
     user-select: none
 
-  &__number--active
-    color: #c7c7c7
-
-  &__surface
+  &__text
     position: relative
     min-width: 0
 
-  &__display
-    position: absolute
-    inset: 0
-    overflow: hidden
-    pointer-events: none
-    white-space: pre
-    tab-size: 2
-    font-variant-ligatures: none
-    color: #a2ffff
-
-  &__row
-    min-height: var(--row-height)
-    min-width: 100%
-    width: max-content
-    padding: 0 .2em
-
-    &--active
-      background: #1f1d41
-
-    &--comment
-      // color: #b754ff
+    &[data-comment='true']
       color: #d59aff
       font-style: italic
 
-  &__typing-caret
-    display: inline-block
-    width: 2px
-    height: 1em
-    vertical-align: -.12em
-    background: #f9d30b
+    &:has(textarea) .lev-code__measure
+      visibility: hidden
 
+  &__measure,
   &__contents
-    position: relative
-    display: block
-    width: 100%
-    min-height: calc(var(--row-height) * var(--visible-rows))
     margin: 0
     padding: 0 .2em
     border: 0
-    resize: none
-    background: transparent
-    color: transparent
-    caret-color: #f9d30b
     font: inherit
-    font-variant-ligatures: none
-    tab-size: 2
+    font-variant-ligatures: inherit
+    tab-size: inherit
 
-    &[readonly]
-      caret-color: transparent
+  &__measure
+    min-height: var(--row-height)
+    white-space: pre-wrap
+    overflow-wrap: break-word
+    overflow: hidden
+
+  &__editor[data-wrap='false'] &__measure
+    white-space: pre
+
+  &__contents
+    position: absolute
+    inset: 0
+    display: block
+    width: 100%
+    height: 100%
+    resize: none
+    overflow-y: hidden
+    scrollbar-width: none
+    background: transparent
+    color: inherit
+    caret-color: #f9d30b
 
     &:focus
       outline: none
 
     &::selection
       background: rgba(157, 143, 224, .35)
-      color: transparent
+
+  &__typing-caret
+    position: relative
+    display: inline-block
+    width: 0
+
+    &::after
+      content: ''
+      position: absolute
+      inset: -.88em auto auto 0
+      width: 2px
+      height: 1em
+      background: #f9d30b
+
+  &__image
+    display: flex
+    padding-inline: .2em
+
+    img
+      order: 1
+      min-width: 0
+      display: block
+      max-width: 100%
+      max-height: 6em
+      object-fit: contain
+
+  &__image-caret
+    flex: 0 0 .45em
+    position: relative
+    padding: 0
+    border: 0
+    background: transparent
+    cursor: text
+
+    & + &
+      order: 2
+
+    &:focus
+      outline: none
+
+      &::after
+        content: ''
+        position: absolute
+        inset-block: 0
+        inset-inline-start: calc(50% - 1px)
+        width: 2px
+        background: #f9d30b
+
+@media (prefers-reduced-motion: no-preference)
+  .lev-code__image-caret:focus::after
+    animation: lev-image-caret-blink 1s step-end infinite
+
+@keyframes lev-image-caret-blink
+  50%
+    opacity: 0
 
 @include media-breakpoint-down(md)
   .lev-code
     --visible-rows: 10
-    --code-font-size: 18px
+    // --code-font-size: 20px
 
 @include media-breakpoint-down(sm)
   .lev-code
-    --code-font-size: 17px
+    // --code-font-size: 19px
     --gutter: 4ch
 
-    &__numbers
-      padding-right: 1ch
-    // &__lines
-    //   grid-template-columns: minmax(0, 1fr)
-
-    // &__numbers
-    //   display: none
+    &__number
+      padding-inline-end: 1ch
