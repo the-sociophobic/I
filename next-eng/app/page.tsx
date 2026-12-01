@@ -83,7 +83,7 @@ const projects: CodeFile[] = [
 export default function LevPage() {
   return (
     <main className='lev'>
-      <section className='lev__section' aria-labelledby='lev-title'>
+      <section className='lev__section lev__section--top-padding' aria-labelledby='lev-title'>
         <div className='container'>
           <h1 className='lev__title' id='lev-title'><span>I’m</span> Lev Vasilev</h1>
           <LevPanelReveal>
