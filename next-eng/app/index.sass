@@ -9,37 +9,39 @@
   --container-padding: .75rem
   --title-size: clamp(36px, min(10vw, 8vh), 60px)
   --title-line-height: var(--title-size)
-  display: flex
-  flex-direction: column
-  justify-content: center
   width: 100%
-  min-height: 100vh
-  padding: 1rem 0
-  overflow: clip
+  isolation: isolate
   color: #050408
-  background: #dec8f7
+
+  &::before
+    content: ''
+    position: fixed
+    z-index: -1
+    inset: 0
+    min-height: 100lvh
+    background: radial-gradient(ellipse at calc((100% - var(--container-width)) / 2 + var(--container-padding) + var(--title-size) * .195) 25%, #a0bdd3 0%, #aeade3 45%, #dec8f7 92%)
+    pointer-events: none
 
   @each $breakpoint, $width in $container-max-widths
     @include media-breakpoint-up($breakpoint)
       --container-width: #{math.min($width, 768px)}
 
-  > .container
+  &__section
+    display: flex
+    flex-direction: column
+    justify-content: center
+    min-height: 100vh
+    min-height: 100svh
+    padding: max(1rem, env(safe-area-inset-top)) env(safe-area-inset-right) max(1rem, env(safe-area-inset-bottom)) env(safe-area-inset-left)
+
+  &__section > .container
     --bs-gutter-x: calc(var(--container-padding) * 2)
-    position: relative
-    isolation: isolate
     max-width: var(--container-width)
 
-    &::before
-      content: ''
-      position: absolute
-      z-index: -1
-      top: calc(var(--title-line-height) / 2)
-      left: calc(var(--container-padding) + var(--title-size) * .195)
-      width: 200%
-      aspect-ratio: 1
-      transform: translate(-50%, -50%)
-      background: radial-gradient(circle closest-side, #a0bdd3 0%, #aeade3 45%, #dcc8f7 95%, #dec9f7 100%)
-      pointer-events: none
+  &__projects
+    display: grid
+    grid-template-columns: minmax(0, 1fr)
+    gap: 1rem
 
   &__title
     margin: 0 0 calc(var(--title-line-height) / 1.4)
@@ -50,8 +52,27 @@
 
   &__panel-wrap
     position: relative
+    overflow: hidden
+
+    &[data-loaded='false']
+      visibility: hidden
+      clip-path: inset(0 100% 100% 0)
+
+    &[data-loaded='true']
+      animation: lev-panel-reveal .2s ease-out both
+
+@keyframes lev-panel-reveal
+  from
+    clip-path: inset(0 100% 100% 0)
+
+  to
+    clip-path: inset(0)
+
+@media (prefers-reduced-motion: reduce)
+  .lev__panel-wrap[data-loaded='true']
+    animation: none
 
 @include media-breakpoint-down(md)
-  .lev
+  .lev__section
     justify-content: flex-start
-    padding: 20vh 0 4vh
+    padding-block: max(20svh, env(safe-area-inset-top)) max(4svh, env(safe-area-inset-bottom))

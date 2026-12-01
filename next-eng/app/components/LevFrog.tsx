@@ -25,6 +25,7 @@ export default function LevFrog({ top, right, bottom, left }: Props) {
       width={512}
       height={512}
       style={offsets}
+      loading='eager'
       unoptimized
     />
   )

@@ -142,6 +142,13 @@
       color: #d59aff
       font-style: italic
 
+  &__typing-caret
+    display: inline-block
+    width: 2px
+    height: 1em
+    vertical-align: -.12em
+    background: #f9d30b
+
   &__contents
     position: relative
     display: block
@@ -157,6 +164,9 @@
     font: inherit
     font-variant-ligatures: none
     tab-size: 2
+
+    &[readonly]
+      caret-color: transparent
 
     &:focus
       outline: none

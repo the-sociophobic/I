@@ -12,7 +12,7 @@ const eslintConfig = defineConfig([
       '@stylistic': stylistic,
     },
     rules: {
-      '@stylistic/quotes': ['error', 'single', { avoidEscape: true }],
+      '@stylistic/quotes': 'off',
       '@stylistic/semi': ['error', 'never'],
       '@stylistic/jsx-quotes': ['error', 'prefer-single'], // Optional: enforces single quotes in JSX too
       '@stylistic/padding-line-between-statements': [

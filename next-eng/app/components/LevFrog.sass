@@ -7,3 +7,15 @@
   width: 14%
   height: auto
   pointer-events: none
+
+@media (prefers-reduced-motion: no-preference)
+  .lev__panel-wrap:has([data-intro-complete='true']) .lev-frog
+    transform-origin: 50% 72%
+    animation: lev-frog-nod .6s ease-in-out
+
+@keyframes lev-frog-nod
+  0%, 100%
+    rotate: 0deg
+
+  45%
+    rotate: -15deg

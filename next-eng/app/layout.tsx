@@ -1,15 +1,27 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
+import { SiteLoadedProvider } from './components/SiteLoaded'
+
 import './globals.sass'
+
 
 export const metadata: Metadata = {
   title: 'Lev Vasilev Portfolio',
   description: 'Lev Vasilev Portfolio',
 }
 
+export const viewport: Viewport = {
+  viewportFit: 'cover',
+  themeColor: '#dec8f7',
+}
+
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang='en'>
-      <body>{children}</body>
+      <body>
+        <SiteLoadedProvider>
+          {children}
+        </SiteLoadedProvider>
+      </body>
     </html>
   )
 }
