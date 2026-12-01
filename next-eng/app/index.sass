@@ -50,28 +50,6 @@
     span
       color: #8126a4
 
-  &__panel-wrap
-    position: relative
-    overflow: hidden
-
-    &[data-loaded='false']
-      visibility: hidden
-      clip-path: inset(0 100% 100% 0)
-
-    &[data-loaded='true']
-      animation: lev-panel-reveal .2s ease-out both
-
-@keyframes lev-panel-reveal
-  from
-    clip-path: inset(0 100% 100% 0)
-
-  to
-    clip-path: inset(0)
-
-@media (prefers-reduced-motion: reduce)
-  .lev__panel-wrap[data-loaded='true']
-    animation: none
-
 @include media-breakpoint-down(md)
   .lev__section
     justify-content: flex-start

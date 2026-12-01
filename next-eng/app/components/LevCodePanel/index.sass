@@ -1,0 +1,43 @@
+@import 'bootstrap/scss/functions'
+@import 'bootstrap/scss/variables'
+@import 'bootstrap/scss/mixins/breakpoints'
+
+.lev-code
+  --row-height: 1.5em
+  --visible-rows: 8
+  --code-font-size: 25px
+  --gutter: 7ch
+  position: relative
+  overflow: hidden
+  border: 1px solid #222041
+  // border-top: clamp(5px, 1.2vh, 16px) solid #000000
+  background: #2d2955
+  color: #b9afe9
+
+  &__path
+    -webkit-user-select: none
+    user-select: none
+    overflow: hidden
+    padding: .15em clamp(10px, 1.65vw, 30px)
+    border-bottom: 1px solid #302c52
+    font-size: 12px
+    color: #aa9aef
+    white-space: nowrap
+    text-overflow: ellipsis
+
+    span
+      margin: 0 .2em
+
+  &__panel:focus-visible
+    outline: 2px solid #e6ce55
+    outline-offset: -2px
+
+@include media-breakpoint-down(md)
+  .lev-code
+    --visible-rows: 10
+    // --code-font-size: 20px
+
+@include media-breakpoint-down(sm)
+  .lev-code
+    // --code-font-size: 19px
+    --gutter: 4ch

@@ -44,3 +44,26 @@ export const getTypedLines = (lines: readonly ImageOrText[], length: number): Ed
   }
   return visible
 }
+
+export const getIntroUndoSteps = (intro: readonly ImageOrText[]): CodeSnapshot[] => {
+  const lines = getEditableCodeLines(intro)
+  const ends = lines.flatMap<CodeCaret>((line, row) => {
+    const lineStart = row > 0 ? [{ row, column: 0 }] : []
+    const contentEnds = typeof line === 'string'
+      ? Array.from(line.matchAll(/\S+/g), (word) => ({ row, column: word.index + word[0].length }))
+      : [{ row, column: 1 }]
+    return [...lineStart, ...contentEnds]
+  })
+
+  // The fully typed file already holds the final step.
+  ends.pop()
+
+  return [
+    { contents: [], caret: { row: 0, column: 0 } },
+    ...ends.map((caret) => {
+      const line = lines[caret.row]
+      const lastLine = caret.column === 0 ? '' : typeof line === 'string' ? line.slice(0, caret.column) : line
+      return { contents: [...lines.slice(0, caret.row), lastLine], caret }
+    }),
+  ]
+}

@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import type { CSSProperties } from 'react'
-import './LevFrog.sass'
+import './index.sass'
 
 type Props = {
   top?: number;

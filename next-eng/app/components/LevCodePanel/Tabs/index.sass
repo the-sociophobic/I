@@ -1,0 +1,64 @@
+.lev-code
+  &__tabs
+    display: flex
+    padding: 0 5px 0
+    background: #2e2955
+    border-bottom: 1px solid #1d1b3e
+
+  &__tab
+    -webkit-user-select: none
+    user-select: none
+    position: relative
+    display: flex
+    min-width: 25%
+    max-width: 300px
+    align-items: center
+    gap: .55em
+    padding: 0 clamp(8px, 1.4vw, 24px)
+    min-height: calc(clamp(42px, 6vh, 90px) / 1.5)
+    border: 0
+    border-right: 1px solid #1d1b3e
+    background: #2e2955
+    color: inherit
+    font: inherit
+    font-size: 14px
+    text-align: left
+    cursor: pointer
+
+    &[aria-selected="true"]
+      background: #211e3c
+      color: #fff
+
+      &::after
+        content: ''
+        position: absolute
+        inset-inline: 0
+        bottom: -1px
+        height: 1px
+        background: #e6ce55
+
+    &:focus-visible
+      outline: 2px solid #e6ce55
+      outline-offset: -3px
+
+  &__icon
+    flex: none
+    color: #78c4d6
+    font-size: .8em
+    font-weight: 700
+
+    &--json
+      color: #e6ce55
+
+  &__filename
+    font-weight: 400
+    overflow: hidden
+    text-overflow: ellipsis
+    white-space: nowrap
+
+  &__dirty
+    flex: none
+    width: 8px
+    height: 8px
+    border-radius: 50%
+    background: #fff

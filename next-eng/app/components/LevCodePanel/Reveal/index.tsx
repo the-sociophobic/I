@@ -1,7 +1,9 @@
 'use client'
 
 import type { ReactNode } from 'react'
-import { useSiteLoaded } from './SiteLoaded'
+import { useSiteLoaded } from '../../SiteLoaded'
+
+import './index.sass'
 
 
 export default function LevPanelReveal({ children }: { children: ReactNode }) {

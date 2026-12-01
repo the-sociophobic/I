@@ -1,15 +1,24 @@
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 
-import type { CodeSnapshot, EditableCodeLine } from './codeFiles'
+import { getIntroUndoSteps, type CodeSnapshot, type EditableCodeLine, type ImageOrText } from './codeFiles'
 
 type History = {
   undo: CodeSnapshot[];
   redo: CodeSnapshot[];
 }
 
-export const useCodeHistory = () => {
+export const useCodeHistory = (completedIntroIndex: number | null, intro: readonly ImageOrText[]) => {
   const [edits, setEdits] = useState<Record<number, EditableCodeLine[]>>({})
   const histories = useRef<Record<number, History>>({})
+
+  useLayoutEffect(() => {
+    if (completedIntroIndex === null || histories.current[completedIntroIndex]) return
+
+    histories.current[completedIntroIndex] = {
+      undo: getIntroUndoSteps(intro),
+      redo: [],
+    }
+  }, [completedIntroIndex, intro])
 
   const edit = (index: number, previous: CodeSnapshot, contents: EditableCodeLine[]) => {
     const history = (histories.current[index] ??= { undo: [], redo: [] })

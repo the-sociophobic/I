@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import 'bootstrap/dist/css/bootstrap-grid.css'
 import LevCodePanel from './components/LevCodePanel'
-import LevPanelReveal from './components/LevPanelReveal'
+import LevPanelReveal from './components/LevCodePanel/Reveal'
 import './index.sass'
-import { CodeFile, ImageOrText } from './components/codeFiles'
+import { CodeFile, ImageOrText } from './components/LevCodePanel/codeFiles'
 
 export const metadata: Metadata = {
   title: 'Lev Vasilev',

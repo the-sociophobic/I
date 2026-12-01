@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-import { useSiteLoaded } from './SiteLoaded'
+import { useSiteLoaded } from '../SiteLoaded'
 
 
 const CHARS_PER_SEC = 14
