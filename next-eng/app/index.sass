@@ -1,0 +1,57 @@
+@use 'sass:math'
+
+@import 'bootstrap/scss/functions'
+@import 'bootstrap/scss/variables'
+@import 'bootstrap/scss/mixins/breakpoints'
+
+.lev
+  --container-width: 100%
+  --container-padding: .75rem
+  --title-size: clamp(36px, min(10vw, 8vh), 100px)
+  --title-line-height: calc(var(--title-size) * 1.03)
+  display: flex
+  flex-direction: column
+  justify-content: center
+  width: 100%
+  min-height: 100vh
+  padding: 1rem 0
+  overflow: clip
+  color: #050408
+  background: #dec8f7
+
+  @each $breakpoint, $width in $container-max-widths
+    @include media-breakpoint-up($breakpoint)
+      --container-width: #{math.min($width, 768px)}
+
+  > .container
+    --bs-gutter-x: calc(var(--container-padding) * 2)
+    position: relative
+    isolation: isolate
+    max-width: var(--container-width)
+
+    &::before
+      content: ''
+      position: absolute
+      z-index: -1
+      top: calc(var(--title-line-height) / 2)
+      left: calc(var(--container-padding) + var(--title-size) * .195)
+      width: 200%
+      aspect-ratio: 1
+      transform: translate(-50%, -50%)
+      background: radial-gradient(circle closest-side, #a1bdd4 0%, #a8acdf 50%, #dec8f7 100%)
+      pointer-events: none
+
+  &__title
+    margin: 0 0 calc(var(--title-line-height) / 2)
+    font: bold var(--title-size)/var(--title-line-height) "Times New Roman", Times, serif
+
+    span
+      color: #8126a4
+
+  &__panel-wrap
+    position: relative
+
+@include media-breakpoint-down(md)
+  .lev
+    justify-content: flex-start
+    padding: 20vh 0 4vh

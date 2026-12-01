@@ -1,0 +1,184 @@
+@import 'bootstrap/scss/functions'
+@import 'bootstrap/scss/variables'
+@import 'bootstrap/scss/mixins/breakpoints'
+
+.lev-code
+  --row-height: 1.5em
+  --visible-rows: 7
+  --code-font-size: 25px
+  --gutter: 7ch
+  position: relative
+  overflow: hidden
+  border: 1px solid #222041
+  // border-top: clamp(5px, 1.2vh, 16px) solid #000000
+  background: #2d2955
+  color: #b9afe9
+
+  &__tabs
+    display: flex
+    padding: 0 5px 0
+    background: #2e2955
+    border-bottom: 1px solid #1d1b3e
+
+  &__tab
+    position: relative
+    display: flex
+    min-width: 25%
+    max-width: 300px
+    align-items: center
+    gap: .55em
+    padding: 0 clamp(8px, 1.4vw, 24px)
+    min-height: calc(clamp(42px, 6vh, 90px) / 1.5)
+    border: 0
+    border-right: 1px solid #1d1b3e
+    background: #2e2955
+    color: inherit
+    font: inherit
+    font-size: 14px
+    text-align: left
+    cursor: pointer
+
+    &[aria-selected="true"]
+      background: #211e3c
+      color: #fff
+
+      &::after
+        content: ''
+        position: absolute
+        inset-inline: 0
+        bottom: -1px
+        height: 1px
+        background: #e6ce55
+
+    &:focus-visible
+      outline: 2px solid #e6ce55
+      outline-offset: -3px
+
+  &__icon
+    flex: none
+    color: #78c4d6
+    font-size: .8em
+    font-weight: 700
+
+    &--json
+      color: #e6ce55
+
+  &__filename
+    font-weight: 400
+    overflow: hidden
+    text-overflow: ellipsis
+    white-space: nowrap
+
+  &__dirty
+    flex: none
+    width: 8px
+    height: 8px
+    border-radius: 50%
+    background: #fff
+
+  &__path
+    overflow: hidden
+    padding: .15em clamp(10px, 1.65vw, 30px)
+    border-bottom: 1px solid #302c52
+    font-size: 12px
+    color: #aa9aef
+    white-space: nowrap
+    text-overflow: ellipsis
+
+    span
+      margin: 0 .2em
+
+  &__panel:focus-visible
+    outline: 2px solid #e6ce55
+    outline-offset: -2px
+
+  &__editor
+    position: relative
+    height: calc(var(--row-height) * var(--visible-rows))
+    font-size: var(--code-font-size)
+    overflow: auto
+
+  &__lines
+    display: grid
+    grid-template-columns: var(--gutter) minmax(0, 1fr)
+    min-height: 100%
+    font: var(--code-font-size)/var(--row-height) Menlo, Monaco, "Courier New", monospace
+
+  &__numbers
+    padding-right: 2ch
+    background: #28264f
+    color: #9d8fe0
+    text-align: right
+    user-select: none
+
+  &__number--active
+    color: #c7c7c7
+
+  &__surface
+    position: relative
+    min-width: 0
+
+  &__display
+    position: absolute
+    inset: 0
+    overflow: hidden
+    pointer-events: none
+    white-space: pre
+    tab-size: 2
+    font-variant-ligatures: none
+    color: #a2ffff
+
+  &__row
+    min-height: var(--row-height)
+    min-width: 100%
+    width: max-content
+    padding: 0 .2em
+
+    &--active
+      background: #1f1d41
+
+    &--comment
+      // color: #b754ff
+      color: #d59aff
+      font-style: italic
+
+  &__contents
+    position: relative
+    display: block
+    width: 100%
+    min-height: calc(var(--row-height) * var(--visible-rows))
+    margin: 0
+    padding: 0 .2em
+    border: 0
+    resize: none
+    background: transparent
+    color: transparent
+    caret-color: #f9d30b
+    font: inherit
+    font-variant-ligatures: none
+    tab-size: 2
+
+    &:focus
+      outline: none
+
+    &::selection
+      background: rgba(157, 143, 224, .35)
+      color: transparent
+
+@include media-breakpoint-down(md)
+  .lev-code
+    --visible-rows: 10
+    --code-font-size: 18px
+
+@include media-breakpoint-down(sm)
+  .lev-code
+    --code-font-size: 17px
+    --gutter: 4ch
+
+    &__numbers
+      padding-right: 1ch
+    // &__lines
+    //   grid-template-columns: minmax(0, 1fr)
+
+    // &__numbers
+    //   display: none
