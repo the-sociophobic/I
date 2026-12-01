@@ -1,9 +1,10 @@
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 
 import type { CodeCaret, EditableCodeLine } from '../codeFiles'
-import { CodeEditorCommand, useCodeEditorCommands } from '../codeEditorCommands'
+import { CodeEditorCommand, useCodeEditorCommands, type TextInputCommand } from '../codeEditorCommands'
 import CodeRow from './CodeRow'
 import { focusCodeCaret, getFocusedCodeCaret } from './caret'
+import { getLineJoin } from './lineEdits'
 
 import './index.sass'
 
@@ -79,34 +80,36 @@ export default function LevCodeEditor({ filename, contents, typing, wrap, focus,
     return key === 'ArrowUp' ? caret.top <= bounds.top : caret.bottom >= bounds.bottom
   }
 
+  const editText = (command: TextInputCommand, input: HTMLTextAreaElement) => {
+    const row = Number(input.dataset.row)
+    if (command === 'lineBreak') {
+      insertText(row, input, '\n')
+      return true
+    }
+    if (input.selectionStart !== input.selectionEnd) return false
+    const join = getLineJoin(lines, row, input.selectionStart, command)
+    if (!join) return false
+    replaceRows(join.row, join.count, join.replacement, join.caret)
+    return true
+  }
+
   const onTextKey = (event: KeyboardEvent<HTMLTextAreaElement>, row: number) => {
     if (event.nativeEvent.isComposing || event.altKey || event.metaKey || event.ctrlKey) return
     const input = event.currentTarget
     const { selectionStart, selectionEnd, value } = input
     const { key } = event
 
-    if (key === 'Enter') {
+    const editCommand = key === 'Enter' ? 'lineBreak' : key === 'Backspace' ? 'backward' : key === 'Delete' ? 'forward' : null
+    if (editCommand && (key === 'Enter' || !event.shiftKey) && editText(editCommand, input)) {
       event.preventDefault()
-      insertText(row, input, '\n')
       return
     }
     if (event.shiftKey || selectionStart !== selectionEnd) return
 
-    const previous = lines[row - 1]
-    const next = lines[row + 1]
-    const atStart = selectionStart === 0
-    const atEnd = selectionEnd === value.length
-
-    if (key === 'Backspace' && atStart && typeof previous === 'string') {
-      event.preventDefault()
-      replaceRows(row - 1, 2, [previous + value], { row: row - 1, column: previous.length })
-    } else if (key === 'Delete' && atEnd && typeof next === 'string') {
-      event.preventDefault()
-      replaceRows(row, 2, [value + next], { row, column: selectionStart })
-    } else if (key === 'ArrowLeft' && atStart && row > 0) {
+    if (key === 'ArrowLeft' && selectionStart === 0 && row > 0) {
       event.preventDefault()
       moveCaret({ row: row - 1, column: Infinity })
-    } else if (key === 'ArrowRight' && atEnd && row < lastRow) {
+    } else if (key === 'ArrowRight' && selectionEnd === value.length && row < lastRow) {
       event.preventDefault()
       moveCaret({ row: row + 1, column: 0 })
     } else if ((key === 'ArrowUp' || key === 'ArrowDown') && leaveWrappedRow(input, key)) {
@@ -149,7 +152,7 @@ export default function LevCodeEditor({ filename, contents, typing, wrap, focus,
     const currentCaret = getFocusedCodeCaret(editor.current)
     const restoredCaret = onHistory(command === CodeEditorCommand.Undo ? 'undo' : 'redo', currentCaret)
     if (restoredCaret !== undefined) pendingCaret.current = restoredCaret ?? currentCaret
-  })
+  }, editText)
 
   return (
     <div
@@ -171,7 +174,14 @@ export default function LevCodeEditor({ filename, contents, typing, wrap, focus,
           typing={typing}
           wrap={wrap}
           onFocus={() => setActiveRow(row)}
-          onEdit={(value, previousCaret) => replaceRows(row, 1, [value], undefined, previousCaret)}
+          onEdit={(value, previousCaret, selectionStart) => {
+            const parts = value.split(/\r\n?|\n/)
+            const beforeCaret = value.slice(0, selectionStart).split(/\r\n?|\n/)
+            const caret = parts.length > 1
+              ? { row: row + beforeCaret.length - 1, column: beforeCaret[beforeCaret.length - 1].length }
+              : undefined
+            replaceRows(row, 1, parts, caret, previousCaret)
+          }}
           moveCaret={moveCaret}
           insertText={(input, text) => insertText(row, input, text)}
           onTextKey={(event) => onTextKey(event, row)}

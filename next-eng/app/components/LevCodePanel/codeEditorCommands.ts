@@ -24,10 +24,19 @@ export const commandFromInput = (inputType: string): CodeEditorCommand | undefin
   if (inputType === 'historyRedo') return CodeEditorCommand.Redo
 }
 
+export const textCommandFromInput = (inputType: string) => {
+  if (inputType === 'insertLineBreak' || inputType === 'insertParagraph') return 'lineBreak'
+  if (inputType === 'deleteContentBackward') return 'backward'
+  if (inputType === 'deleteContentForward') return 'forward'
+}
+
+export type TextInputCommand = NonNullable<ReturnType<typeof textCommandFromInput>>
+
 export const useCodeEditorCommands = (
   editor: RefObject<HTMLDivElement | null>,
   enabled: boolean,
   execute: (command: CodeEditorCommand) => void,
+  editText: (command: TextInputCommand, input: HTMLTextAreaElement) => boolean,
 ) => {
   useLayoutEffect(() => {
     const element = editor.current
@@ -39,6 +48,13 @@ export const useCodeEditorCommands = (
       if (!command) return
       event.preventDefault()
       execute(command)
+    }
+
+    const onBeforeInput = (event: Event) => {
+      if (!(event instanceof InputEvent) || event.defaultPrevented || !event.cancelable || event.isComposing) return
+      if (!(event.target instanceof HTMLTextAreaElement)) return
+      const command = textCommandFromInput(event.inputType)
+      if (command && editText(command, event.target)) event.preventDefault()
     }
 
     const onInput = (event: Event) => {
@@ -57,10 +73,12 @@ export const useCodeEditorCommands = (
     }
 
     element.addEventListener('keydown', onKeyDown)
+    element.addEventListener('beforeinput', onBeforeInput)
     element.addEventListener('input', onInput, true)
     return () => {
       element.removeEventListener('keydown', onKeyDown)
+      element.removeEventListener('beforeinput', onBeforeInput)
       element.removeEventListener('input', onInput, true)
     }
-  }, [editor, enabled, execute])
+  }, [editor, enabled, execute, editText])
 }

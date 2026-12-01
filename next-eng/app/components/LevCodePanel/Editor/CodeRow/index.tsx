@@ -11,7 +11,7 @@ type Props = {
   typing: boolean;
   wrap: boolean;
   onFocus: () => void;
-  onEdit: (value: string, previousCaret: CodeCaret) => void;
+  onEdit: (value: string, previousCaret: CodeCaret, selectionStart: number) => void;
   moveCaret: (caret: CodeCaret) => void;
   insertText: (input: HTMLTextAreaElement, text: string) => void;
   onTextKey: (event: KeyboardEvent<HTMLTextAreaElement>) => void;
@@ -27,15 +27,15 @@ export default function CodeRow({
   return (
     <div
       className='lev-code__row'
+      role='presentation'
       data-active={active}
       data-image-editable={!isText && !typing}
-      onPointerDown={!isText && !typing ? (event) => {
+      onClick={!isText && !typing ? (event) => {
         if (event.button !== 0 || (event.target instanceof Element && event.target.closest('button'))) return
         const image = event.currentTarget.querySelector('img')
         if (!image) return
 
         const bounds = image.getBoundingClientRect()
-        event.preventDefault()
         moveCaret({ row, column: Number(event.clientX >= bounds.left + bounds.width / 2) })
       } : undefined}
     >
@@ -61,7 +61,7 @@ export default function CodeRow({
               onChange={(event) => {
                 const { selectionStart, value } = event.currentTarget
                 const previousColumn = Math.max(0, Math.min(line.length, selectionStart + line.length - value.length))
-                onEdit(value, { row, column: previousColumn })
+                onEdit(value, { row, column: previousColumn }, selectionStart)
               }}
               onKeyDown={(event) => onTextKey(event)}
               onPaste={(event) => {
@@ -85,6 +85,7 @@ export default function CodeRow({
               disabled={typing}
               aria-label={`Line ${row + 1}, ${side ? 'after' : 'before'} image`}
               onFocus={onFocus}
+              onClick={() => moveCaret({ row, column: side })}
               onKeyDown={(event) => onImageKey(event, side)}
             />
           ))}
