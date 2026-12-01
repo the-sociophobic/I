@@ -7,8 +7,8 @@
 .lev
   --container-width: 100%
   --container-padding: .75rem
-  --title-size: clamp(36px, min(10vw, 8vh), 100px)
-  --title-line-height: calc(var(--title-size) * 1.03)
+  --title-size: clamp(36px, min(10vw, 8vh), 60px)
+  --title-line-height: var(--title-size)
   display: flex
   flex-direction: column
   justify-content: center
@@ -38,11 +38,11 @@
       width: 200%
       aspect-ratio: 1
       transform: translate(-50%, -50%)
-      background: radial-gradient(circle closest-side, #a0bdd3 0%, #aeade3 50%, #dec8f7 100%)
+      background: radial-gradient(circle closest-side, #a0bdd3 0%, #aeade3 45%, #dcc8f7 95%, #dec9f7 100%)
       pointer-events: none
 
   &__title
-    margin: 0 0 calc(var(--title-line-height) / 2)
+    margin: 0 0 calc(var(--title-line-height) / 1.4)
     font: bold var(--title-size)/var(--title-line-height) "Times New Roman", Times, serif
 
     span
