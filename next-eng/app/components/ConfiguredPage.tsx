@@ -1,6 +1,6 @@
 'use client'
 
-import { useSyncExternalStore } from 'react'
+import { useEffect, useState } from 'react'
 
 import { LevCodePanel } from './LevCodePanel'
 import { LevPanelReveal } from './LevCodePanel/Reveal'
@@ -8,15 +8,22 @@ import { getConfig } from '../utils/getConfig'
 import defaultConfig from '../configs/default'
 
 
-const subscribe = () => () => { }
-
-
 const ConfiguredPage = () => {
-  const config = useSyncExternalStore(subscribe, getConfig, () => defaultConfig)
+  const [config, setConfig] = useState(defaultConfig)
+
+  useEffect(() => {
+    // The URL and localStorage are only available after the client mounts.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setConfig(getConfig())
+  }, [])
+
   const {
+    id,
     files,
     projects,
   } = config
+
+  console.log('id', id)
 
   return (
     <main className='lev'>

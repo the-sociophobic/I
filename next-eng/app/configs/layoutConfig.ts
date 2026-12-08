@@ -1,6 +1,9 @@
 import type { CodeFile } from '../components/LevCodePanel/codeFiles'
 
-export const files: CodeFile[] = [
+
+const id = 'layout'
+
+const files: CodeFile[] = [
   {
     name: 'index.ts',
     contents: [
@@ -21,7 +24,7 @@ export const files: CodeFile[] = [
   },
 ]
 
-export const projects: CodeFile[] = [
+const projects: CodeFile[] = [
   {
     name: 'kiss-graph.com',
     contents: [
@@ -62,6 +65,6 @@ export const projects: CodeFile[] = [
   },
 ]
 
-const config = { files, projects }
+const config = { id, files, projects }
 
 export default config
