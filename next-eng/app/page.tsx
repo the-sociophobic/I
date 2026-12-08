@@ -16,11 +16,22 @@ const files: CodeFile[] = [
   {
     name: 'index.ts',
     contents: [
-      '// I develop state of art apps',
+      { type: 'img', src: '/greenfrog.png', maxWidth: '100px', appearPixelated: true },
+      { type: 'text', delay: 1500,
+        text: '// 10 years I work in tech companies'
+      },
       { type: 'text', text: '', speed: .2 },
+      '// in Russia, Berlin, Switzerland, Armenia, UAE',
       { type: 'text', text: '', speed: .2 },
+      '// I made 3d-engine that works on any device: iOS, Windows, Android, etc',
       { type: 'text', text: '', speed: .2 },
-      { type: 'img', src: '/greenfrog.png', maxWidth: '100px', appearPixelated: true }
+      `// It is used for:
+- big-data
+- e-commerse
+- floorplan editor
+- games
+`,
+      '// Check out My Projects !',
     ]
   },
 ]
@@ -87,7 +98,14 @@ export default function LevPage() {
         <div className='container'>
           <h1 className='lev__title' id='lev-title'><span>I’m</span> Lev Vasilev</h1>
           <LevPanelReveal>
-            <LevCodePanel files={files} typed focus className='lev-code--intro' />
+            <LevCodePanel
+              files={files}
+              fontSize={17}
+              typed
+              // focus
+              className='lev-code--intro'
+              disableItemsEdit
+            />
           </LevPanelReveal>
         </div>
       </section>

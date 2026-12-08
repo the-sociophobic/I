@@ -44,7 +44,12 @@ export default function CodeRow({
       {isText ? (
         <div className='lev-code__text' data-comment={comment}>
           <div className='lev-code__measure' aria-hidden='true'>
-            {line}
+            {typing && active && line.length > 0 ? (
+              <>
+                {line.slice(0, -1)}
+                <span key={line.length} className='lev-code__typed-letter'>{line.slice(-1)}</span>
+              </>
+            ) : line}
             {typing && active && <span className='lev-code__typing-caret' />}
             {'\u200b'}
           </div>

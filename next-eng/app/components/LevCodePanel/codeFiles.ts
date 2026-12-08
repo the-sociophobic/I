@@ -1,6 +1,6 @@
 export type ImageOrText = string
   | { type: 'img'; src: string; maxWidth?: string; speed?: number; appearPixelated?: boolean }
-  | { type: 'text'; text: string; speed?: number }
+  | { type: 'text'; text: string; speed?: number; delay?: number }
   | { type: 'button'; title: string; link?: string; newTab?: boolean }
 
 export type EditableCodeLine = Exclude<ImageOrText, { type: 'text' }>
@@ -26,6 +26,16 @@ export const getTypingMultipliers = (lines: readonly ImageOrText[]): number[] =>
     const speed = typeof line === 'string' || line.type === 'button' ? 1 : line.speed ?? 1
     const intervalMultiplier = Number.isFinite(speed) && speed > 0 ? 1 / speed : 1
     return Array.from({ length: stepCount }, () => intervalMultiplier)
+  })
+
+export const getTypingDelays = (lines: readonly ImageOrText[]): number[] =>
+  lines.flatMap<number>((line) => {
+    const text = typeof line === 'string' ? line : line.type === 'text' ? line.text : null
+    const stepCount = text === null ? 1 : text.length + 1
+    const delay = typeof line !== 'string' && line.type === 'text' && Number.isFinite(line.delay)
+      ? Math.max(0, line.delay ?? 0)
+      : 0
+    return [delay, ...Array.from({ length: stepCount - 1 }, () => 0)]
   })
 
 export const getTypedLines = (lines: readonly ImageOrText[], length: number): EditableCodeLine[] => {

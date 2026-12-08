@@ -14,9 +14,6 @@
   background: #2d2955
   color: #b9afe9
 
-  &--intro
-    --code-editor-height: calc(var(--row-height) * 8)
-
   &--intro, &[data-fixed-height='true']
     --code-editor-overflow: auto
     --code-editor-bottom-padding: 0
@@ -38,10 +35,6 @@
   &__panel:focus-visible
     outline: 2px solid var(--tab-accent)
     outline-offset: -2px
-
-@include media-breakpoint-down(md)
-  .lev-code--intro
-    --code-editor-height: calc(var(--row-height) * 10)
 
 @include media-breakpoint-down(sm)
   .lev-code

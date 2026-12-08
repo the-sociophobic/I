@@ -5,7 +5,7 @@ import LevCodeTabs from './Tabs'
 import LevCodeEditor from './Editor'
 import { useCodeTyping } from './useCodeTyping'
 import { useCodeHistory } from './useCodeHistory'
-import { getEditableCodeLines, getTypedLines, getTypingMultipliers, normalizeCodeLines, type CodeFile } from './codeFiles'
+import { getEditableCodeLines, getTypedLines, getTypingDelays, getTypingMultipliers, normalizeCodeLines, type CodeFile } from './codeFiles'
 
 import './index.sass'
 
@@ -18,19 +18,21 @@ type Props = {
   focus?: boolean;
   wrap?: boolean;
   height?: number;
+  rowHeight?: number;
   fontSize?: number;
   className?: string;
   disableItemsEdit?: boolean;
 }
 
-export default function LevCodePanel({ files, initialTab = 0, caretLineNumber = 1, typed = false, focus = false, wrap = true, height, fontSize, className, disableItemsEdit = false }: Props) {
+export default function LevCodePanel({ files, initialTab = 0, caretLineNumber = 1, typed = false, focus = false, wrap = true, height, rowHeight, fontSize, className, disableItemsEdit = false }: Props) {
   const id = useId()
   const [selected, setSelected] = useState<number | null>(null)
   const tabs = files.slice(0, 3)
   const introIndex = tabs[initialTab] ? initialTab : 0
   const intro = useMemo(() => normalizeCodeLines(files[introIndex]?.contents ?? []), [files, introIndex])
   const multipliers = useMemo(() => getTypingMultipliers(intro), [intro])
-  const typedLength = useCodeTyping(multipliers, typed)
+  const delays = useMemo(() => getTypingDelays(intro), [intro])
+  const typedLength = useCodeTyping(multipliers, delays, typed)
   const introPending = typed && typedLength < multipliers.length
   const introCompleted = typed && !introPending
   const { edits, edit, restore } = useCodeHistory(
@@ -50,9 +52,11 @@ export default function LevCodePanel({ files, initialTab = 0, caretLineNumber = 
       className={className ? `lev-code ${className}` : 'lev-code'}
       aria-label='Code preview'
       data-intro-complete={introCompleted}
-      data-fixed-height={height !== undefined}
+      data-fixed-height={height !== undefined || rowHeight !== undefined}
       style={{
-        '--code-editor-height': height === undefined ? undefined : `calc(var(--row-height) * ${height})`,
+        '--code-editor-height': height !== undefined
+          ? `calc(var(--row-height) * ${height})`
+          : rowHeight === undefined ? undefined : `calc(var(--row-height) * ${rowHeight})`,
         '--code-font-size': fontSize === undefined ? undefined : `${fontSize}px`,
       } as CSSProperties}
     >

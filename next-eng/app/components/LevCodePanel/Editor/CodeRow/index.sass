@@ -86,6 +86,10 @@
       height: 1em
       background: #f9d30b
 
+  &__typed-letter
+    color: #aaaaaa
+    animation: lev-code-typed-letter .1s ease-out forwards
+
   &__embedded
     display: flex
     padding-inline: .2em
@@ -164,6 +168,10 @@
 @keyframes lev-image-caret-blink
   50%
     opacity: 0
+
+@keyframes lev-code-typed-letter
+  to
+    color: inherit
 
 @include media-breakpoint-down(sm)
   .lev-code
