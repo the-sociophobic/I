@@ -4,14 +4,15 @@ import { useFirstShown } from './useFirstShown'
 
 import type { CodeImageProps } from './'
 
-export const CodeImage = ({ 
-image, 
-alt 
+export const CodeImage = ({
+  image,
+  alt,
+  duration
 }: CodeImageProps) => {
-  const { 
-ref, 
-firstShown 
-} = useFirstShown(image.appearPixelated === true)
+  const {
+    ref,
+    firstShown
+  } = useFirstShown(image.appearPixelated === true)
 
   if (!image.appearPixelated) {
     // eslint-disable-next-line @next/next/no-img-element
@@ -27,7 +28,12 @@ firstShown
       data-relative-width={relativeWidth}
       style={{ maxWidth: image.maxWidth, width: relativeWidth ? image.maxWidth : undefined }}
     >
-      <AppearingPixelatedImage src={image.src} alt={alt} trigger={firstShown} />
+      <AppearingPixelatedImage
+        src={image.src}
+        alt={alt}
+        trigger={firstShown}
+        duration={duration}
+      />
     </div>
   )
 }

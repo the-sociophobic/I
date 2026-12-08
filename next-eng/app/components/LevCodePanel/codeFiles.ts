@@ -1,5 +1,5 @@
 export type ImageOrText = string
-  | { type: 'img'; src: string; maxWidth?: string; speed?: number; appearPixelated?: boolean }
+  | { type: 'img'; src: string; maxWidth?: string; speed?: number; appearPixelated?: boolean; duration?: number }
   | { type: 'text'; text: string; speed?: number; delay?: number }
   | { type: 'button'; title: string; link?: string; newTab?: boolean }
 

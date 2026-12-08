@@ -8,7 +8,8 @@ const files: CodeFile[] = [
     name: 'index.ts',
     speed: 1.4,
     contents: [
-      { type: 'img', src: '/greenfrog.png', maxWidth: '100px', appearPixelated: true },
+      { type: 'img', src: '/greenfrog.png', maxWidth: '100px', appearPixelated: true, duration: 5500 },
+      { type: 'text', text: '' },
       { type: 'text', delay: 2000, text: '// 10 years I work in tech companies' },
       { type: 'text', text: '' },
       '// in Russia, Berlin, Switzerland, Armenia, UAE',
@@ -18,7 +19,6 @@ const files: CodeFile[] = [
       `// It is used for:
 - big-data
 - e-commerse
-- floorplan editor
 - games
 `,
       '// Check out My Projects !',

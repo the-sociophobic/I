@@ -8,7 +8,8 @@ const files: CodeFile[] = [
     name: 'index.ts',
     speed: 1.4,
     contents: [
-      { type: 'img', src: '/greenfrog.png', maxWidth: '100px', appearPixelated: true },
+      { type: 'img', src: '/greenfrog.png', maxWidth: '200px', appearPixelated: true, duration: 4500 },
+      { type: 'text', text: '' },
       { type: 'text', delay: 2000, text: '// 10 years I work in tech companies' },
       { type: 'text', text: '' },
       '// in Russia, Berlin, Switzerland, Armenia, UAE',

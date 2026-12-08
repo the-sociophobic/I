@@ -7,17 +7,17 @@ import type { KeyboardEvent } from 'react'
 import './Styles.sass'
 
 export const CodeRow = ({
-  line, 
-row, 
-active, 
-typing, 
-wrap, 
-onFocus, 
-onEdit, 
-moveCaret, 
-insertText, 
-onTextKey, 
-onEmbeddedKey,
+  line,
+  row,
+  active,
+  typing,
+  wrap,
+  onFocus,
+  onEdit,
+  moveCaret,
+  insertText,
+  onTextKey,
+  onEmbeddedKey,
 }: CodeRowProps) => {
   const isText = typeof line === 'string'
   const comment = isText && line.trimStart().startsWith('//')
@@ -62,10 +62,10 @@ onEmbeddedKey,
               spellCheck={false}
               onFocus={onFocus}
               onChange={(event) => {
-                const { 
-selectionStart, 
-value 
-} = event.currentTarget
+                const {
+                  selectionStart,
+                  value
+                } = event.currentTarget
                 const previousColumn = Math.max(0, Math.min(line.length, selectionStart + line.length - value.length))
                 onEdit(value, { row, column: previousColumn }, selectionStart)
               }}
@@ -104,7 +104,12 @@ value
             )
           })}
           {line.type === 'img' ? (
-            <CodeImage key={line.src} image={line} alt={`Image on line ${row + 1}`} />
+            <CodeImage
+              key={line.src}
+              image={line}
+              alt={`Image on line ${row + 1}`}
+              duration={line.duration}
+            />
           ) : line.link ? (
             <a
               className='lev-code__link-button'

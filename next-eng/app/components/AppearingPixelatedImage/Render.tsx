@@ -8,13 +8,16 @@ import type { AppearingPixelatedImageProps } from './Types'
 
 import './Styles.sass'
 
-const REVEAL_DURATION_MS = 1500
+
+const DEFAULT_REVEAL_DURATION_MS = 1000
 const CANVAS_PADDING = 28
 
-export const AppearingPixelatedImage = ({ 
-src, 
-trigger, 
-alt = '' 
+
+export const AppearingPixelatedImage = ({
+  src,
+  trigger,
+  alt = '',
+  duration = DEFAULT_REVEAL_DURATION_MS
 }: AppearingPixelatedImageProps) => {
   const image = useRef<HTMLImageElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -34,16 +37,16 @@ alt = ''
         return
       }
 
-      const pixels = createRevealPixels(artwork, overlay, CANVAS_PADDING, REVEAL_DURATION_MS)
+      const pixels = createRevealPixels(artwork, overlay, CANVAS_PADDING, duration)
       clearPixels = pixels?.clear
       let startTime: number | undefined
       const step = (now: number) => {
         startTime ??= now
         const elapsed = now - startTime
-        const progress = Math.min(elapsed / REVEAL_DURATION_MS, 1)
+        const progress = Math.min(elapsed / duration, 1)
         setProgress(progress)
 
-        const endTime = pixels ? REVEAL_DURATION_MS + RANDOM_PIXELS_MAX_LINGER_MS : REVEAL_DURATION_MS
+        const endTime = pixels ? duration + RANDOM_PIXELS_MAX_LINGER_MS : duration
         if (elapsed >= endTime) {
           pixels?.clear()
           return
@@ -64,7 +67,7 @@ alt = ''
       clearPixels?.()
       artwork.style.removeProperty('--reveal-progress')
     }
-  }, [src, trigger])
+  }, [src, trigger, duration])
 
   return (
     <div

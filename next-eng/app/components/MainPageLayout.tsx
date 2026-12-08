@@ -1,29 +1,13 @@
-'use client'
-
-import { useEffect, useState } from 'react'
-
 import { LevCodePanel } from './LevCodePanel'
 import { LevPanelReveal } from './LevCodePanel/Reveal'
-import { getConfig } from '../utils/getConfig'
-import defaultConfig from '../configs/default'
+import type { getConfig } from '../utils/getConfig'
 
 
-const ConfiguredPage = () => {
-  const [config, setConfig] = useState(defaultConfig)
-
-  useEffect(() => {
-    // The URL and localStorage are only available after the client mounts.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setConfig(getConfig())
-  }, [])
-
+const MainPageLayout = ({ config }: { config: ReturnType<typeof getConfig> }) => {
   const {
-    id,
     files,
     projects,
   } = config
-
-  console.log('id', id)
 
   return (
     <main className='lev'>
@@ -34,7 +18,7 @@ const ConfiguredPage = () => {
             <LevCodePanel
               files={files}
               fontSize={17}
-              typed
+              // typed
               disableItemsEdit
             />
           </LevPanelReveal>
@@ -60,4 +44,4 @@ const ConfiguredPage = () => {
   )
 }
 
-export default ConfiguredPage
+export default MainPageLayout

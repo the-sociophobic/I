@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
-import ConfiguredPage from './components/ConfiguredPage'
+import MainPageLayout from './components/MainPageLayout'
+import { getConfig } from './utils/getConfig'
 
 import 'bootstrap/dist/css/bootstrap-grid.css'
 import 'bootstrap/dist/css/bootstrap-utilities.css'
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 
 
 const LevPage = () => {
-  return <ConfiguredPage />
+  return <MainPageLayout config={getConfig()} />
 }
 
 export default LevPage
