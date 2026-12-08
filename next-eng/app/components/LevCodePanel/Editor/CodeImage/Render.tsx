@@ -1,4 +1,4 @@
-import AppearingPixelatedImage from '../../../AppearingPixelatedImage'
+import AppearingPixelatedImage from '../../../AppearingPixelatedImage/Render'
 import type { EditableCodeLine } from '../../codeFiles'
 import { useFirstShown } from './useFirstShown'
 

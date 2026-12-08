@@ -1,7 +1,7 @@
 import type { KeyboardEvent } from 'react'
 
 import type { CodeCaret, EditableCodeLine } from '../../codeFiles'
-import CodeImage from '../CodeImage'
+import CodeImage from '../CodeImage/Render'
 
 import './Styles.sass'
 

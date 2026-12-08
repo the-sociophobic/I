@@ -1,7 +1,7 @@
 'use client'
 
 import type { ReactNode } from 'react'
-import { useSiteLoaded } from '../../SiteLoaded'
+import { useSiteLoaded } from '../../SiteLoaded/Render'
 
 import './Styles.sass'
 

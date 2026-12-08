@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { SiteLoadedProvider } from './components/SiteLoaded'
+import { SiteLoadedProvider } from './components/SiteLoaded/Render'
 
 import './globals.sass'
 

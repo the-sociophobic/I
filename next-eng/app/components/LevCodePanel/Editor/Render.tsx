@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 
 import type { CodeCaret, EditableCodeLine } from '../codeFiles'
 import { CodeEditorCommand, useCodeEditorCommands, type TextInputCommand } from '../codeEditorCommands'
-import CodeRow from './CodeRow'
+import CodeRow from './CodeRow/Render'
 import { focusCodeCaret, getFocusedCodeCaret } from './caret'
 import { getLineJoin } from './lineEdits'
 

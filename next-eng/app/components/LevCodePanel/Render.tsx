@@ -2,8 +2,8 @@
 
 import { useId, useMemo, useState, type CSSProperties } from 'react'
 
-import LevCodeTabs from './Tabs'
-import LevCodeEditor from './Editor'
+import LevCodeTabs from './Tabs/Render'
+import LevCodeEditor from './Editor/Render'
 import { useCodeTyping } from './useCodeTyping'
 import { useCodeHistory } from './useCodeHistory'
 import { getEditableCodeLines, getTypedLines, getTypingDelays, getTypingMultipliers, normalizeCodeLines, type CodeFile } from './codeFiles'
