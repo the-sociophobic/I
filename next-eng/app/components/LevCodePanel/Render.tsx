@@ -1,66 +1,41 @@
 'use client'
 
-import { useId, useMemo, useState, type CSSProperties } from 'react'
+import { useId, useState, type CSSProperties } from 'react'
 
-
-import { getEditableCodeLines, getTypedLines, getTypingDelays, getTypingMultipliers, normalizeCodeLines } from './codeFiles'
 import { LevCodeEditor } from './Editor'
 import { LevCodeTabs } from './Tabs'
-import { useCodeHistory } from './useCodeHistory'
-import { useCodeTyping } from './useCodeTyping'
-
-
 import type { LevCodePanelProps } from './'
+import { Invisible } from '../Invisible'
 
 import './Styles.sass'
 
 
-export const LevCodePanel = ({ 
-files, 
-initialTab = 0, 
-caretLineNumber = 1, 
-typed = false, 
-focus = false, 
-wrap = true, 
-height, 
-rowHeight, 
-fontSize, 
-className, 
-disableItemsEdit = false 
+export const LevCodePanel = ({
+  files,
+  initialTab = 0,
+  caretLineNumber = 1,
+  typed = false,
+  focus = false,
+  wrap = true,
+  height,
+  rowHeight,
+  fontSize,
+  className,
+  disableItemsEdit = false
 }: LevCodePanelProps) => {
   const id = useId()
   const [selected, setSelected] = useState<number | null>(null)
   const tabs = files.slice(0, 3)
   const introIndex = tabs[initialTab] ? initialTab : 0
-  const intro = useMemo(() => normalizeCodeLines(files[introIndex]?.contents ?? []), [files, introIndex])
-  const multipliers = useMemo(() => getTypingMultipliers(intro), [intro])
-  const delays = useMemo(() => getTypingDelays(intro), [intro])
-  const typedLength = useCodeTyping(multipliers, delays, typed)
-  const introPending = typed && typedLength < multipliers.length
-  const introCompleted = typed && !introPending
-  const { 
-edits, 
-edit, 
-restore 
-} = useCodeHistory(
-    introCompleted && multipliers.length > 0 ? introIndex : null, 
-intro, 
-disableItemsEdit,
-  )
 
   const activeIndex = selected !== null && tabs[selected] ? selected : introIndex
   const active = tabs[activeIndex]
   if (!active) return null
 
-  const typing = introPending && activeIndex === introIndex
-  const contents = typing
-    ? getTypedLines(intro, typedLength)
-    : edits[activeIndex] ?? getEditableCodeLines(active.contents)
   return (
     <section
       className={className ? `lev-code ${className}` : 'lev-code'}
       aria-label='Code preview'
-      data-intro-complete={introCompleted}
       data-fixed-height={height !== undefined || rowHeight !== undefined}
       style={{
         '--code-editor-height': height !== undefined
@@ -73,7 +48,6 @@ disableItemsEdit,
         id={id}
         tabs={tabs}
         activeIndex={activeIndex}
-        edits={edits}
         onSelect={(index) => {
           if (index !== activeIndex) setSelected(index)
         }}
@@ -88,32 +62,35 @@ disableItemsEdit,
 
         <div className='lev-code__path'>src <span>›</span> {active.name}</div>
 
-        <LevCodeEditor
-          filename={active.name}
-          contents={contents}
-          typing={typing}
-          wrap={wrap}
-          disableItemsEdit={disableItemsEdit}
-          focus={focus && !introPending && selected === null}
-          focusAtEnd={typed && activeIndex === introIndex}
-          caretLineNumber={caretLineNumber}
-          onEdit={(value, caret) => edit(activeIndex, { contents, caret }, value)}
-          onHistory={(direction, caret) => restore(activeIndex, direction, { contents, caret })}
-        />
-        {/* <Invisible> */}
-          <LevCodeEditor
-            filename={active.name}
-            contents={contents}
-            typing={false}
-            wrap={wrap}
-            disableItemsEdit={true}
-            focus={false}
-            focusAtEnd={typed && activeIndex === introIndex}
-            caretLineNumber={caretLineNumber}
-            onEdit={(value, caret) => edit(activeIndex, { contents, caret }, value)}
-            onHistory={(direction, caret) => restore(activeIndex, direction, { contents, caret })}
-          />
-        {/* </Invisible> */}
+        {tabs.map((file, index) => (
+          <div key={index} className='position-relative' hidden={index !== activeIndex}>
+            <LevCodeEditor
+              className='position-absolute top-0 start-0 w-100'
+              filename={file.name}
+              contents={file.contents}
+              typed={typed && index === introIndex}
+              active={index === activeIndex}
+              wrap={wrap}
+              disableItemsEdit={disableItemsEdit}
+              focus={focus && selected === null}
+              focusAtEnd={typed && index === introIndex}
+              caretLineNumber={caretLineNumber}
+            />
+            <Invisible>
+              <LevCodeEditor
+                filename={file.name}
+                contents={file.contents}
+                typed={false}
+                active={index === activeIndex}
+                wrap={wrap}
+                disableItemsEdit={true}
+                focus={false}
+                focusAtEnd={typed && index === introIndex}
+                caretLineNumber={caretLineNumber}
+              />
+            </Invisible>
+          </div>
+        ))}
       </div>
     </section>
   )

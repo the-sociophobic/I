@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import 'bootstrap/dist/css/bootstrap-grid.css'
+import 'bootstrap/dist/css/bootstrap-utilities.css'
 import './index.sass'
 
 import { LevCodePanel } from './components/LevCodePanel'
@@ -22,7 +23,7 @@ const files: CodeFile[] = [
       { type: 'text', text: '', speed: .2 },
       '// in Russia, Berlin, Switzerland, Armenia, UAE',
       { type: 'text', text: '', speed: .2 },
-      '// I made 3d-engine that works on any device: iOS, Windows, Android, etc',
+      '// I developed 3d-engine that works on any device: iOS, Windows, Android, etc',
       { type: 'text', text: '', speed: .2 },
       `// It is used for:
 - big-data
@@ -102,7 +103,6 @@ const LevPage = () => {
               fontSize={17}
               typed
               // focus
-              className='lev-code--intro'
               disableItemsEdit
             />
           </LevPanelReveal>

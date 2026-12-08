@@ -1,6 +1,9 @@
-import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 
 import { CodeEditorCommand, useCodeEditorCommands, type TextInputCommand } from '../codeEditorCommands'
+import { getEditableCodeLines, getTypedLines, getTypingDelays, getTypingMultipliers, normalizeCodeLines } from '../codeFiles'
+import { useCodeHistory } from '../useCodeHistory'
+import { useCodeTyping } from '../useCodeTyping'
 
 import { focusCodeCaret, getFocusedCodeCaret } from './caret'
 import { CodeRow } from './CodeRow'
@@ -12,17 +15,30 @@ import type { LevCodeEditorProps } from './'
 import './Styles.sass'
 
 export const LevCodeEditor = ({ 
+className,
 filename, 
-contents, 
-typing, 
+contents: sourceContents,
+typed,
+active,
 wrap, 
 disableItemsEdit, 
 focus, 
 focusAtEnd, 
-caretLineNumber, 
-onEdit, 
-onHistory 
+caretLineNumber
 }: LevCodeEditorProps) => {
+  const intro = useMemo(() => normalizeCodeLines(sourceContents), [sourceContents])
+  const multipliers = useMemo(() => getTypingMultipliers(intro), [intro])
+  const delays = useMemo(() => getTypingDelays(intro), [intro])
+  const typedLength = useCodeTyping(multipliers, delays, typed)
+  const typing = typed && typedLength < multipliers.length
+  const {
+    edits,
+    edit,
+    restore,
+  } = useCodeHistory(typed && !typing && multipliers.length > 0 ? 0 : null, intro, disableItemsEdit)
+  const contents = typing ? getTypedLines(intro, typedLength) : edits[0] ?? getEditableCodeLines(intro)
+  const onEdit = (value: EditableCodeLine[], caret: CodeCaret | null) => edit(0, { contents, caret }, value)
+  const onHistory = (direction: 'undo' | 'redo', caret: CodeCaret | null) => restore(0, direction, { contents, caret })
   const lines = contents.length ? contents : ['']
   const [activeRow, setActiveRow] = useState<number | null>(null)
   const editor = useRef<HTMLDivElement>(null)
@@ -33,7 +49,7 @@ onHistory
   const moveCaret = (caret: CodeCaret) => focusCodeCaret(editor.current, lines, caret)
 
   useLayoutEffect(() => {
-    if (!focus || isActive.current) return
+    if (!active || typing || !focus || isActive.current) return
     isActive.current = true
 
     const requestedRow = Number.isFinite(caretLineNumber) ? Math.trunc(caretLineNumber) - 1 : 0
@@ -162,7 +178,7 @@ value
 
   return (
     <div
-      className='lev-code__editor'
+      className={className ? `lev-code__editor ${className}` : 'lev-code__editor'}
       data-wrap={wrap}
       ref={editor}
       role='group'
