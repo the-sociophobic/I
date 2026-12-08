@@ -8,6 +8,7 @@ import { useCodeHistory } from './useCodeHistory'
 import { getEditableCodeLines, getTypedLines, getTypingDelays, getTypingMultipliers, normalizeCodeLines, type CodeFile } from './codeFiles'
 
 import './index.sass'
+import { Invisible } from '../Invisible'
 
 
 type Props = {
@@ -79,6 +80,20 @@ export default function LevCodePanel({ files, initialTab = 0, caretLineNumber = 
 
         <div className='lev-code__path'>src <span>›</span> {active.name}</div>
 
+        <LevCodeEditor
+          key={activeIndex}
+          filename={active.name}
+          contents={contents}
+          typing={typing}
+          wrap={wrap}
+          disableItemsEdit={disableItemsEdit}
+          focus={focus && !introPending && selected === null}
+          focusAtEnd={typed && activeIndex === introIndex}
+          caretLineNumber={caretLineNumber}
+          onEdit={(value, caret) => edit(activeIndex, { contents, caret }, value)}
+          onHistory={(direction, caret) => restore(activeIndex, direction, { contents, caret })}
+        />
+        <Invisible />
         <LevCodeEditor
           key={activeIndex}
           filename={active.name}
