@@ -1,4 +1,10 @@
-import type { CodeFile } from '../components/LevCodePanel/codeFiles'
+import type { CodeFile } from '../LevCodePanel/codeFiles'
+
+export type Config = {
+  id: string
+  files: CodeFile[]
+  projects: CodeFile[]
+}
 
 
 const id = 'default'
@@ -81,6 +87,6 @@ const projects: CodeFile[] = [
   },
 ]
 
-const config = { id, files, projects }
+const config: Config = { id, files, projects }
 
 export default config

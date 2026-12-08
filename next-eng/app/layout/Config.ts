@@ -1,4 +1,5 @@
 import type { CodeFile } from '../components/LevCodePanel/codeFiles'
+import type { Config } from '../components/MainPageLayout/Config'
 
 
 const id = 'layout'
@@ -67,6 +68,6 @@ const projects: CodeFile[] = [
   },
 ]
 
-const config = { id, files, projects }
+const config: Partial<Config> = { id, files, projects }
 
 export default config

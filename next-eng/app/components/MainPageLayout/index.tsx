@@ -1,13 +1,13 @@
-import { LevCodePanel } from './LevCodePanel'
-import { LevPanelReveal } from './LevCodePanel/Reveal'
-import type { getConfig } from '../utils/getConfig'
+import { LevCodePanel } from '../LevCodePanel'
+import { LevPanelReveal } from '../LevCodePanel/Reveal'
+import defaultConfig, { type Config } from './Config'
 
 
-const MainPageLayout = ({ config }: { config: ReturnType<typeof getConfig> }) => {
+const MainPageLayout = ({ config = {} }: { config?: Partial<Config> }) => {
   const {
     files,
     projects,
-  } = config
+  } = { ...defaultConfig, ...config }
 
   return (
     <main className='lev'>
