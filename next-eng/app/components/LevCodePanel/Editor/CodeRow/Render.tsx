@@ -1,8 +1,9 @@
-import type { KeyboardEvent } from 'react'
 
+import CodeImage from '../CodeImage'
+
+import type { CodeRowProps } from './'
 import type { CodeCaret, EditableCodeLine } from '../../codeFiles'
-import CodeImage from '../CodeImage/Render'
-import type { CodeRowProps } from './Types'
+import type { KeyboardEvent } from 'react'
 
 import './Styles.sass'
 

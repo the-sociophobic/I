@@ -1,6 +1,6 @@
+import type { InvisibleProps } from './Types'
 import type { FC } from 'react'
 
-import type { InvisibleProps } from './Types'
 
 import './Styles.sass'
 

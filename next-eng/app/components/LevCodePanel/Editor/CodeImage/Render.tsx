@@ -1,7 +1,9 @@
-import AppearingPixelatedImage from '../../../AppearingPixelatedImage/Render'
-import type { EditableCodeLine } from '../../codeFiles'
+import AppearingPixelatedImage from '../../../AppearingPixelatedImage'
+
 import { useFirstShown } from './useFirstShown'
-import type { CodeImageProps } from './Types'
+
+import type { CodeImageProps } from './'
+import type { EditableCodeLine } from '../../codeFiles'
 
 export default function CodeImage({ image, alt }: CodeImageProps) {
   const { ref, firstShown } = useFirstShown(image.appearPixelated === true)

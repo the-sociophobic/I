@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react'
 import type { AbsolutePosProps } from './Types'
+import type { ReactNode } from 'react'
 
 import './Styles.sass'
 

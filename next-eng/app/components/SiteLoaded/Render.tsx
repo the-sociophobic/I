@@ -2,9 +2,11 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 
+import type { SiteLoadedProviderProps } from './Types'
+
 const SiteLoadedContext = createContext(false)
 
-export function SiteLoadedProvider({ children }: { children: ReactNode }) {
+export function SiteLoadedProvider({ children }: SiteLoadedProviderProps) {
   const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {

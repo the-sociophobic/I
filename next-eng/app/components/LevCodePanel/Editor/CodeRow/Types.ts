@@ -1,6 +1,6 @@
+import type { CodeCaret, EditableCodeLine } from '../../codeFiles'
 import type { KeyboardEvent } from 'react'
 
-import type { CodeCaret, EditableCodeLine } from '../../codeFiles'
 
 export type CodeRowProps = {
   line: EditableCodeLine

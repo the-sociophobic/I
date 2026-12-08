@@ -1,5 +1,6 @@
 import { getEditableCodeLines, type CodeFile, type EditableCodeLine } from '../codeFiles'
-import type { LevCodeTabsProps } from './Types'
+
+import type { LevCodeTabsProps } from './'
 
 import './Styles.sass'
 

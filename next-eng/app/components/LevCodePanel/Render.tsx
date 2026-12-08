@@ -2,13 +2,16 @@
 
 import { useId, useMemo, useState, type CSSProperties } from 'react'
 
-import LevCodeTabs from './Tabs/Render'
-import LevCodeEditor from './Editor/Render'
-import { useCodeTyping } from './useCodeTyping'
-import { useCodeHistory } from './useCodeHistory'
-import { getEditableCodeLines, getTypedLines, getTypingDelays, getTypingMultipliers, normalizeCodeLines, type CodeFile } from './codeFiles'
 import { Invisible } from '../Invisible'
-import type { LevCodePanelProps } from './Types'
+
+import { getEditableCodeLines, getTypedLines, getTypingDelays, getTypingMultipliers, normalizeCodeLines, type CodeFile } from './codeFiles'
+import LevCodeEditor from './Editor'
+import LevCodeTabs from './Tabs'
+import { useCodeHistory } from './useCodeHistory'
+import { useCodeTyping } from './useCodeTyping'
+
+
+import type { LevCodePanelProps } from './'
 
 import './Styles.sass'
 

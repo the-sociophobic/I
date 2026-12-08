@@ -3,8 +3,9 @@ import type { Metadata } from 'next'
 import 'bootstrap/dist/css/bootstrap-grid.css'
 import './index.sass'
 
-import LevCodePanel from './components/LevCodePanel/Render'
-import LevPanelReveal from './components/LevCodePanel/Reveal/Render'
+import LevCodePanel from './components/LevCodePanel'
+import LevPanelReveal from './components/LevCodePanel/Reveal'
+
 import type { CodeFile } from './components/LevCodePanel/codeFiles'
 
 

@@ -3,6 +3,7 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
 
 import { createRevealPixels, RANDOM_PIXELS_MAX_LINGER_MS } from './pixels'
+
 import type { AppearingPixelatedImageProps } from './Types'
 
 import './Styles.sass'
