@@ -2,26 +2,13 @@ import type { KeyboardEvent } from 'react'
 
 import type { CodeCaret, EditableCodeLine } from '../../codeFiles'
 import CodeImage from '../CodeImage/Render'
+import type { CodeRowProps } from './Types'
 
 import './Styles.sass'
 
-type Props = {
-  line: EditableCodeLine;
-  row: number;
-  active: boolean;
-  typing: boolean;
-  wrap: boolean;
-  onFocus: () => void;
-  onEdit: (value: string, previousCaret: CodeCaret, selectionStart: number) => void;
-  moveCaret: (caret: CodeCaret) => void;
-  insertText: (input: HTMLTextAreaElement, text: string) => void;
-  onTextKey: (event: KeyboardEvent<HTMLTextAreaElement>) => void;
-  onEmbeddedKey: (event: KeyboardEvent<HTMLElement>, side: number) => void;
-}
-
 export default function CodeRow({
   line, row, active, typing, wrap, onFocus, onEdit, moveCaret, insertText, onTextKey, onEmbeddedKey,
-}: Props) {
+}: CodeRowProps) {
   const isText = typeof line === 'string'
   const comment = isText && line.trimStart().startsWith('//')
 

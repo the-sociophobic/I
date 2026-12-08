@@ -3,19 +3,14 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
 
 import { createRevealPixels, RANDOM_PIXELS_MAX_LINGER_MS } from './pixels'
+import type { AppearingPixelatedImageProps } from './Types'
 
 import './Styles.sass'
 
 const REVEAL_DURATION_MS = 1500
 const CANVAS_PADDING = 28
 
-type Props = {
-  src: string;
-  trigger: boolean;
-  alt?: string;
-}
-
-export default function AppearingPixelatedImage({ src, trigger, alt = '' }: Props) {
+export default function AppearingPixelatedImage({ src, trigger, alt = '' }: AppearingPixelatedImageProps) {
   const image = useRef<HTMLImageElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
 

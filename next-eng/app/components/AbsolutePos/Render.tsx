@@ -1,21 +1,11 @@
 import type { ReactNode } from 'react'
+import type { AbsolutePosProps } from './Types'
 
 import './Styles.sass'
 
-type Offset = number | string
+const toOffset = (offset: AbsolutePosProps['top']) => typeof offset === 'number' ? `${offset}%` : offset
 
-type Props = {
-  top?: Offset;
-  left?: Offset;
-  bottom?: Offset;
-  right?: Offset;
-  className?: string;
-  children: ReactNode;
-}
-
-const toOffset = (offset: Offset | undefined) => typeof offset === 'number' ? `${offset}%` : offset
-
-export default function AbsolutePos({ top, left, bottom, right, className, children }: Props) {
+export default function AbsolutePos({ top, left, bottom, right, className, children }: AbsolutePosProps) {
   return (
     <div
       className={className ? `absolute-pos ${className}` : 'absolute-pos'}

@@ -8,25 +8,12 @@ import { useCodeTyping } from './useCodeTyping'
 import { useCodeHistory } from './useCodeHistory'
 import { getEditableCodeLines, getTypedLines, getTypingDelays, getTypingMultipliers, normalizeCodeLines, type CodeFile } from './codeFiles'
 import { Invisible } from '../Invisible'
+import type { LevCodePanelProps } from './Types'
 
 import './Styles.sass'
 
 
-type Props = {
-  files: CodeFile[];
-  initialTab?: number;
-  caretLineNumber?: number;
-  typed?: boolean;
-  focus?: boolean;
-  wrap?: boolean;
-  height?: number;
-  rowHeight?: number;
-  fontSize?: number;
-  className?: string;
-  disableItemsEdit?: boolean;
-}
-
-export default function LevCodePanel({ files, initialTab = 0, caretLineNumber = 1, typed = false, focus = false, wrap = true, height, rowHeight, fontSize, className, disableItemsEdit = false }: Props) {
+export default function LevCodePanel({ files, initialTab = 0, caretLineNumber = 1, typed = false, focus = false, wrap = true, height, rowHeight, fontSize, className, disableItemsEdit = false }: LevCodePanelProps) {
   const id = useId()
   const [selected, setSelected] = useState<number | null>(null)
   const tabs = files.slice(0, 3)

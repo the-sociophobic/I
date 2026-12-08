@@ -3,8 +3,8 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { getIntroUndoSteps, type CodeSnapshot, type EditableCodeLine, type ImageOrText } from './codeFiles'
 
 type History = {
-  undo: CodeSnapshot[];
-  redo: CodeSnapshot[];
+  undo: CodeSnapshot[]
+  redo: CodeSnapshot[]
 }
 
 const countItems = (contents: EditableCodeLine[]) => contents.filter((line) => typeof line !== 'string').length

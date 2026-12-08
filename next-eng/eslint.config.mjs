@@ -13,6 +13,10 @@ const eslintConfig = defineConfig([
     },
     rules: {
       '@typescript-eslint/no-empty-object-type': 'off',
+      '@stylistic/member-delimiter-style': ['error', {
+        multiline: { delimiter: 'none' },
+        singleline: { delimiter: 'semi' },
+      }],
       '@stylistic/quotes': 'off',
       '@stylistic/semi': ['error', 'never'],
       '@stylistic/jsx-quotes': ['error', 'prefer-single'], // Optional: enforces single quotes in JSX too

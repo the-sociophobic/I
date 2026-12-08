@@ -5,24 +5,11 @@ import { CodeEditorCommand, useCodeEditorCommands, type TextInputCommand } from 
 import CodeRow from './CodeRow/Render'
 import { focusCodeCaret, getFocusedCodeCaret } from './caret'
 import { getLineJoin } from './lineEdits'
+import type { LevCodeEditorProps } from './Types'
 
 import './Styles.sass'
 
-type Props = {
-  filename: string;
-  contents: EditableCodeLine[];
-  typing: boolean;
-  wrap: boolean;
-  disableItemsEdit: boolean;
-  focus: boolean;
-  focusAtEnd: boolean;
-  caretLineNumber: number;
-  onEdit: (value: EditableCodeLine[], previousCaret: CodeCaret | null) => void;
-  onHistory: (direction: 'undo' | 'redo', caret: CodeCaret | null) => CodeCaret | null | undefined;
-}
-
-
-export default function LevCodeEditor({ filename, contents, typing, wrap, disableItemsEdit, focus, focusAtEnd, caretLineNumber, onEdit, onHistory }: Props) {
+export default function LevCodeEditor({ filename, contents, typing, wrap, disableItemsEdit, focus, focusAtEnd, caretLineNumber, onEdit, onHistory }: LevCodeEditorProps) {
   const lines = contents.length ? contents : ['']
   const [activeRow, setActiveRow] = useState<number | null>(null)
   const editor = useRef<HTMLDivElement>(null)
