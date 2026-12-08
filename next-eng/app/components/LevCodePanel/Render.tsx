@@ -68,6 +68,7 @@ export const LevCodePanel = ({
               className='position-absolute top-0 start-0 w-100'
               filename={file.name}
               contents={file.contents}
+              speed={file.speed}
               typed={typed && index === introIndex}
               active={index === activeIndex}
               wrap={wrap}
@@ -80,6 +81,7 @@ export const LevCodePanel = ({
               <LevCodeEditor
                 filename={file.name}
                 contents={file.contents}
+                speed={file.speed}
                 typed={false}
                 active={index === activeIndex}
                 wrap={wrap}

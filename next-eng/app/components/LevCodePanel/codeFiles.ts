@@ -6,7 +6,11 @@ export type ImageOrText = string
 export type EditableCodeLine = Exclude<ImageOrText, { type: 'text' }>
 export type CodeCaret = { row: number; column: number }
 export type CodeSnapshot = { contents: EditableCodeLine[]; caret: CodeCaret | null }
-export type CodeFile = { name: string; contents: ImageOrText[] }
+export type CodeFile = {
+  name: string
+  contents: ImageOrText[]
+  speed?: number
+}
 
 export const normalizeCodeLines = (contents: readonly ImageOrText[]): ImageOrText[] =>
   contents.flatMap<ImageOrText>((line) => {
@@ -19,10 +23,11 @@ export const getEditableCodeLines = (contents: readonly ImageOrText[]): Editable
   normalizeCodeLines(contents).map((line) =>
     typeof line !== 'string' && line.type === 'text' ? line.text : line,)
 
-export const getTypingMultipliers = (lines: readonly ImageOrText[]): number[] =>
+export const getTypingMultipliers = (lines: readonly ImageOrText[], fileSpeed = 1): number[] =>
   lines.flatMap<number>((line) => {
     const stepCount = typeof line === 'string' ? line.length + 1 : line.type === 'text' ? line.text.length + 1 : 1
-    const speed = typeof line === 'string' || line.type === 'button' ? 1 : line.speed ?? 1
+    const lineSpeed = typeof line === 'string' || line.type === 'button' ? 1 : line.speed ?? 1
+    const speed = fileSpeed * lineSpeed
     const intervalMultiplier = Number.isFinite(speed) && speed > 0 ? 1 / speed : 1
     return Array.from({ length: stepCount }, () => intervalMultiplier)
   })

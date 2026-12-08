@@ -4,6 +4,7 @@ export type LevCodeEditorProps = {
   className?: string
   filename: string
   contents: ImageOrText[]
+  speed?: number
   typed: boolean
   active: boolean
   wrap: boolean

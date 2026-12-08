@@ -5,7 +5,7 @@ export const files: CodeFile[] = [
     name: 'index.ts',
     contents: [
       { type: 'img', src: '/greenfrog.png', maxWidth: '100px', appearPixelated: true },
-      { type: 'text', delay: 1500, text: '// 10 years I work in tech companies' },
+      { type: 'text', delay: 2000, text: '// 10 years I work in tech companies' },
       { type: 'text', text: '', speed: .2 },
       '// in Russia, Berlin, Switzerland, Armenia, UAE',
       { type: 'text', text: '', speed: .2 },

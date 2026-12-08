@@ -18,6 +18,7 @@ export const LevCodeEditor = ({
 className,
 filename, 
 contents: sourceContents,
+speed,
 typed,
 active,
 wrap, 
@@ -27,7 +28,7 @@ focusAtEnd,
 caretLineNumber
 }: LevCodeEditorProps) => {
   const intro = useMemo(() => normalizeCodeLines(sourceContents), [sourceContents])
-  const multipliers = useMemo(() => getTypingMultipliers(intro), [intro])
+  const multipliers = useMemo(() => getTypingMultipliers(intro, speed), [intro, speed])
   const delays = useMemo(() => getTypingDelays(intro), [intro])
   const typedLength = useCodeTyping(multipliers, delays, typed)
   const typing = typed && typedLength < multipliers.length
