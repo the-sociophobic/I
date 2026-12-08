@@ -1,8 +1,28 @@
 @use 'sass:math'
 
-@import 'bootstrap/scss/functions'
-@import 'bootstrap/scss/variables'
-@import 'bootstrap/scss/mixins/breakpoints'
+$container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1140px, xxl: 1320px)
+
+@mixin media-breakpoint-up($breakpoint)
+  @if $breakpoint == sm
+    @media (min-width: 576px)
+      @content
+  @else if $breakpoint == md
+    @media (min-width: 768px)
+      @content
+  @else if $breakpoint == lg
+    @media (min-width: 992px)
+      @content
+  @else if $breakpoint == xl
+    @media (min-width: 1200px)
+      @content
+  @else if $breakpoint == xxl
+    @media (min-width: 1400px)
+      @content
+
+@mixin media-breakpoint-down($breakpoint)
+  @if $breakpoint == md
+    @media (max-width: 767.98px)
+      @content
 
 :root
   --container-width: 100%
