@@ -2,11 +2,10 @@
 
 import { useId, useMemo, useState, type CSSProperties } from 'react'
 
-import { Invisible } from '../Invisible'
 
-import { getEditableCodeLines, getTypedLines, getTypingDelays, getTypingMultipliers, normalizeCodeLines, type CodeFile } from './codeFiles'
-import LevCodeEditor from './Editor'
-import LevCodeTabs from './Tabs'
+import { getEditableCodeLines, getTypedLines, getTypingDelays, getTypingMultipliers, normalizeCodeLines } from './codeFiles'
+import { LevCodeEditor } from './Editor'
+import { LevCodeTabs } from './Tabs'
 import { useCodeHistory } from './useCodeHistory'
 import { useCodeTyping } from './useCodeTyping'
 
@@ -16,7 +15,7 @@ import type { LevCodePanelProps } from './'
 import './Styles.sass'
 
 
-export default function LevCodePanel({ files, initialTab = 0, caretLineNumber = 1, typed = false, focus = false, wrap = true, height, rowHeight, fontSize, className, disableItemsEdit = false }: LevCodePanelProps) {
+export const LevCodePanel = ({ files, initialTab = 0, caretLineNumber = 1, typed = false, focus = false, wrap = true, height, rowHeight, fontSize, className, disableItemsEdit = false }: LevCodePanelProps) => {
   const id = useId()
   const [selected, setSelected] = useState<number | null>(null)
   const tabs = files.slice(0, 3)

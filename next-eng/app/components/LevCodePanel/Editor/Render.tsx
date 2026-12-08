@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { CodeEditorCommand, useCodeEditorCommands, type TextInputCommand } from '../codeEditorCommands'
 
 import { focusCodeCaret, getFocusedCodeCaret } from './caret'
-import CodeRow from './CodeRow'
+import { CodeRow } from './CodeRow'
 import { getLineJoin } from './lineEdits'
 
 import type { CodeCaret, EditableCodeLine } from '../codeFiles'
@@ -11,7 +11,7 @@ import type { LevCodeEditorProps } from './'
 
 import './Styles.sass'
 
-export default function LevCodeEditor({ filename, contents, typing, wrap, disableItemsEdit, focus, focusAtEnd, caretLineNumber, onEdit, onHistory }: LevCodeEditorProps) {
+export const LevCodeEditor = ({ filename, contents, typing, wrap, disableItemsEdit, focus, focusAtEnd, caretLineNumber, onEdit, onHistory }: LevCodeEditorProps) => {
   const lines = contents.length ? contents : ['']
   const [activeRow, setActiveRow] = useState<number | null>(null)
   const editor = useRef<HTMLDivElement>(null)

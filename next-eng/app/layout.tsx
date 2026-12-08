@@ -15,7 +15,7 @@ export const viewport: Viewport = {
   // themeColor: '#dec8f7',
 }
 
-export default function RootLayout({ children }: LayoutProps<'/'>) {
+const RootLayout = ({ children }: LayoutProps<'/'>) => {
   return (
     <html lang='en'>
       <body>
@@ -27,3 +27,5 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     </html>
   )
 }
+
+export default RootLayout

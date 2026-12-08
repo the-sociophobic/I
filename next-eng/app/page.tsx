@@ -3,8 +3,8 @@ import type { Metadata } from 'next'
 import 'bootstrap/dist/css/bootstrap-grid.css'
 import './index.sass'
 
-import LevCodePanel from './components/LevCodePanel'
-import LevPanelReveal from './components/LevCodePanel/Reveal'
+import { LevCodePanel } from './components/LevCodePanel'
+import { LevPanelReveal } from './components/LevCodePanel/Reveal'
 
 import type { CodeFile } from './components/LevCodePanel/codeFiles'
 
@@ -92,7 +92,7 @@ const projects: CodeFile[] = [
   },
 ]
 
-export default function LevPage() {
+const LevPage = () => {
   return (
     <main className='lev'>
       <section className='lev__section lev__section--top-padding' aria-labelledby='lev-title'>
@@ -129,3 +129,5 @@ export default function LevPage() {
     </main>
   )
 }
+
+export default LevPage

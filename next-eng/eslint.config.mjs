@@ -13,7 +13,9 @@ const eslintConfig = defineConfig([
     },
     rules: {
       '@typescript-eslint/no-empty-object-type': 'off',
+      'import/order': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { args: 'none', ignoreRestSiblings: true }],
+      'func-style': ['error', 'expression'],
       '@stylistic/member-delimiter-style': ['error', {
         multiline: { delimiter: 'none' },
         singleline: { delimiter: 'semi' },
@@ -22,13 +24,6 @@ const eslintConfig = defineConfig([
       '@stylistic/semi': ['error', 'never'],
       '@stylistic/eol-last': ['error', 'always'],
       '@stylistic/jsx-quotes': ['error', 'prefer-single'], // Optional: enforces single quotes in JSX too
-      'import/order': ['error', {
-        groups: ['builtin', 'external', 'internal', 'parent', 'sibling', 'index', 'object', 'type'],
-        'newlines-between': 'always',
-        pathGroups: [{ pattern: '**/*.sass', group: 'index', position: 'after' }],
-        pathGroupsExcludedImportTypes: [],
-        alphabetize: { order: 'asc', caseInsensitive: true },
-      }],
       '@stylistic/padding-line-between-statements': [
         'error',
         { blankLine: 'always', prev: 'import', next: '*' },

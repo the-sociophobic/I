@@ -1,15 +1,14 @@
 
-import CodeImage from '../CodeImage'
+import { CodeImage } from '../CodeImage'
 
 import type { CodeRowProps } from './'
-import type { CodeCaret, EditableCodeLine } from '../../codeFiles'
 import type { KeyboardEvent } from 'react'
 
 import './Styles.sass'
 
-export default function CodeRow({
+export const CodeRow = ({
   line, row, active, typing, wrap, onFocus, onEdit, moveCaret, insertText, onTextKey, onEmbeddedKey,
-}: CodeRowProps) {
+}: CodeRowProps) => {
   const isText = typeof line === 'string'
   const comment = isText && line.trimStart().startsWith('//')
 

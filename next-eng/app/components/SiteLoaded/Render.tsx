@@ -1,12 +1,12 @@
 'use client'
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
 
 import type { SiteLoadedProviderProps } from './Types'
 
 const SiteLoadedContext = createContext(false)
 
-export function SiteLoadedProvider({ children }: SiteLoadedProviderProps) {
+export const SiteLoadedProvider = ({ children }: SiteLoadedProviderProps) => {
   const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
@@ -24,6 +24,6 @@ export function SiteLoadedProvider({ children }: SiteLoadedProviderProps) {
   return <SiteLoadedContext.Provider value={loaded}>{children}</SiteLoadedContext.Provider>
 }
 
-export function useSiteLoaded() {
+export const useSiteLoaded = () => {
   return useContext(SiteLoadedContext)
 }

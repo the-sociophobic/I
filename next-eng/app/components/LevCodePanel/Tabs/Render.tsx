@@ -1,10 +1,9 @@
-import { getEditableCodeLines, type CodeFile, type EditableCodeLine } from '../codeFiles'
 
 import type { LevCodeTabsProps } from './'
 
 import './Styles.sass'
 
-export default function LevCodeTabs({ id, tabs, activeIndex, edits, onSelect }: LevCodeTabsProps) {
+export const LevCodeTabs = ({ id, tabs, activeIndex, edits, onSelect }: LevCodeTabsProps) => {
   return (
     <div className='lev-code__tabs' role='tablist' aria-label='Files'>
       {tabs.map((file, index) => (
