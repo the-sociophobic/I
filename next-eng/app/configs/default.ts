@@ -6,15 +6,15 @@ const id = 'default'
 const files: CodeFile[] = [
   {
     name: 'index.ts',
-    speed: 1.5,
+    speed: 1.4,
     contents: [
       { type: 'img', src: '/greenfrog.png', maxWidth: '100px', appearPixelated: true },
       { type: 'text', delay: 2000, text: '// 10 years I work in tech companies' },
-      { type: 'text', text: '', speed: .2 },
+      { type: 'text', text: '' },
       '// in Russia, Berlin, Switzerland, Armenia, UAE',
-      { type: 'text', text: '', speed: .2 },
+      { type: 'text', text: '' },
       '// I developed 3d-engine that works on any device: iOS, Windows, Android, etc',
-      { type: 'text', text: '', speed: .2 },
+      { type: 'text', text: '' },
       `// It is used for:
 - big-data
 - e-commerse
