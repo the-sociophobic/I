@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties } from 'react'
 
-import { createRevealPixels, RANDOM_PIXELS_MAX_LINGER_MS } from './pixels'
+import { createRevealPixels } from './pixels'
 
 import type { AppearingPixelatedImageProps } from './Types'
 
@@ -46,13 +46,8 @@ export const AppearingPixelatedImage = ({
         const progress = Math.min(elapsed / duration, 1)
         setProgress(progress)
 
-        const endTime = pixels ? duration + RANDOM_PIXELS_MAX_LINGER_MS : duration
-        if (elapsed >= endTime) {
-          pixels?.clear()
-          return
-        }
-
-        pixels?.draw(elapsed, progress)
+        const hasLivePixels = pixels?.draw(elapsed, progress)
+        if (progress >= 1 && !hasLivePixels) return
         frame = window.requestAnimationFrame(step)
       }
       frame = window.requestAnimationFrame(step)
