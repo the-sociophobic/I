@@ -1,14 +1,15 @@
-import { FC } from 'react'
+import type { FC } from 'react'
 
-import { InvisibleProps } from './Types'
+import type { InvisibleProps } from './Types'
+
+import './styles.sass'
 
 
-export const Invisible: FC<InvisibleProps> = ({
-
-}) => {
+export const Invisible: FC<InvisibleProps> = ({ children }) => {
   return (
-    <div>
-
+    <div className='invisible' aria-hidden='true'>
+      {children}
+      <div className='invisible__overlay' />
     </div>
   )
 }

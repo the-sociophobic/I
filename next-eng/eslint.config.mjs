@@ -12,6 +12,7 @@ const eslintConfig = defineConfig([
       '@stylistic': stylistic,
     },
     rules: {
+      '@typescript-eslint/no-empty-object-type': 'off',
       '@stylistic/quotes': 'off',
       '@stylistic/semi': ['error', 'never'],
       '@stylistic/jsx-quotes': ['error', 'prefer-single'], // Optional: enforces single quotes in JSX too
