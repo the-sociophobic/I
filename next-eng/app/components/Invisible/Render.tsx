@@ -2,7 +2,7 @@ import type { FC } from 'react'
 
 import type { InvisibleProps } from './Types'
 
-import './styles.sass'
+import './Styles.sass'
 
 
 export const Invisible: FC<InvisibleProps> = ({ children }) => {

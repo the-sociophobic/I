@@ -9,7 +9,7 @@ import { useCodeHistory } from './useCodeHistory'
 import { getEditableCodeLines, getTypedLines, getTypingDelays, getTypingMultipliers, normalizeCodeLines, type CodeFile } from './codeFiles'
 import { Invisible } from '../Invisible'
 
-import './index.sass'
+import './Styles.sass'
 
 
 type Props = {

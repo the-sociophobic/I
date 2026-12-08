@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react'
 import { useSiteLoaded } from '../../SiteLoaded'
 
-import './index.sass'
+import './Styles.sass'
 
 export default function LevPanelReveal({ children }: { children: ReactNode }) {
   const loaded = useSiteLoaded()

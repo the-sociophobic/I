@@ -6,7 +6,7 @@ import CodeRow from './CodeRow'
 import { focusCodeCaret, getFocusedCodeCaret } from './caret'
 import { getLineJoin } from './lineEdits'
 
-import './index.sass'
+import './Styles.sass'
 
 type Props = {
   filename: string;

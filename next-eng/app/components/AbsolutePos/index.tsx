@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import './index.sass'
+import './Styles.sass'
 
 type Offset = number | string
 

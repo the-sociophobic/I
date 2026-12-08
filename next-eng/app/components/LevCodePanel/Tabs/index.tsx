@@ -1,6 +1,6 @@
 import { getEditableCodeLines, type CodeFile, type EditableCodeLine } from '../codeFiles'
 
-import './index.sass'
+import './Styles.sass'
 
 type Props = {
   id: string;

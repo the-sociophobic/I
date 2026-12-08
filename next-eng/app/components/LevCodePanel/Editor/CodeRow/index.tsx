@@ -3,7 +3,7 @@ import type { KeyboardEvent } from 'react'
 import type { CodeCaret, EditableCodeLine } from '../../codeFiles'
 import CodeImage from '../CodeImage'
 
-import './index.sass'
+import './Styles.sass'
 
 type Props = {
   line: EditableCodeLine;
