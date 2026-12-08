@@ -6,6 +6,18 @@ export type Config = {
   projects: CodeFile[]
 }
 
+export const withoutImageAnimations = (config: Partial<Config>): Partial<Config> => ({
+  ...config,
+  files: config.files?.map(file => ({
+    ...file,
+    contents: file.contents.map(line => typeof line === 'object' && line.type === 'img' ? { ...line, appearPixelated: false } : line),
+  })),
+  projects: config.projects?.map(project => ({
+    ...project,
+    contents: project.contents.map(line => typeof line === 'object' && line.type === 'img' ? { ...line, appearPixelated: false } : line),
+  })),
+})
+
 
 const id = 'default'
 
