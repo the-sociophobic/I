@@ -1,6 +1,9 @@
 import type { CodeCaret, EditableCodeLine } from '../codeFiles'
 
-export const focusCodeCaret = (viewport: HTMLDivElement | null, lines: EditableCodeLine[], { row, column }: CodeCaret) => {
+export const focusCodeCaret = (viewport: HTMLDivElement | null, lines: EditableCodeLine[], { 
+row, 
+column 
+}: CodeCaret) => {
   const target = viewport?.querySelector<HTMLElement>(
     `[data-row="${row}"][data-column="${typeof lines[row] === 'string' ? 0 : Number(column > 0)}"]`,
   )

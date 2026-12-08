@@ -11,7 +11,11 @@ import './Styles.sass'
 const REVEAL_DURATION_MS = 1500
 const CANVAS_PADDING = 28
 
-export const AppearingPixelatedImage = ({ src, trigger, alt = '' }: AppearingPixelatedImageProps) => {
+export const AppearingPixelatedImage = ({ 
+src, 
+trigger, 
+alt = '' 
+}: AppearingPixelatedImageProps) => {
   const image = useRef<HTMLImageElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
 

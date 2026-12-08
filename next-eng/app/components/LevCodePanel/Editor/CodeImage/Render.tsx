@@ -4,8 +4,14 @@ import { useFirstShown } from './useFirstShown'
 
 import type { CodeImageProps } from './'
 
-export const CodeImage = ({ image, alt }: CodeImageProps) => {
-  const { ref, firstShown } = useFirstShown(image.appearPixelated === true)
+export const CodeImage = ({ 
+image, 
+alt 
+}: CodeImageProps) => {
+  const { 
+ref, 
+firstShown 
+} = useFirstShown(image.appearPixelated === true)
 
   if (!image.appearPixelated) {
     // eslint-disable-next-line @next/next/no-img-element

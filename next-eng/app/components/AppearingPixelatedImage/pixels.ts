@@ -102,7 +102,13 @@ export const createRevealPixels = (image: HTMLImageElement, canvas: HTMLCanvasEl
 
     clear()
     particles = progress < 1 ? particles.filter(({ expiresAt }) => expiresAt > elapsed) : []
-    for (const { sample, x, y, size, expiresAt } of [...outsidePixels, ...particles]) {
+    for (const { 
+sample, 
+x, 
+y, 
+size, 
+expiresAt 
+} of [...outsidePixels, ...particles]) {
       if (expiresAt <= elapsed) continue
       context.drawImage(pixels.atlas, sample.x, sample.y, 1, 1, x, y, size, size)
     }

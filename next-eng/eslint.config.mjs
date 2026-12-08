@@ -16,6 +16,14 @@ const eslintConfig = defineConfig([
       'import/order': 'off',
       '@typescript-eslint/no-unused-vars': ['error', { args: 'none', ignoreRestSiblings: true }],
       'func-style': ['error', 'expression'],
+      '@stylistic/list-style': ['error', {
+        overrides: {
+          ObjectPattern: {
+            singleLine: { maxItems: 1 },
+            multiLine: { minItems: 2 },
+          },
+        },
+      }],
       '@stylistic/member-delimiter-style': ['error', {
         multiline: { delimiter: 'none' },
         singleline: { delimiter: 'semi' },

@@ -3,7 +3,13 @@ import type { LevCodeTabsProps } from './'
 
 import './Styles.sass'
 
-export const LevCodeTabs = ({ id, tabs, activeIndex, edits, onSelect }: LevCodeTabsProps) => {
+export const LevCodeTabs = ({
+  id,
+  tabs,
+  activeIndex,
+  edits,
+  onSelect
+}: LevCodeTabsProps) => {
   return (
     <div className='lev-code__tabs' role='tablist' aria-label='Files'>
       {tabs.map((file, index) => (

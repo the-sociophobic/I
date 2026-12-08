@@ -11,7 +11,18 @@ import type { LevCodeEditorProps } from './'
 
 import './Styles.sass'
 
-export const LevCodeEditor = ({ filename, contents, typing, wrap, disableItemsEdit, focus, focusAtEnd, caretLineNumber, onEdit, onHistory }: LevCodeEditorProps) => {
+export const LevCodeEditor = ({ 
+filename, 
+contents, 
+typing, 
+wrap, 
+disableItemsEdit, 
+focus, 
+focusAtEnd, 
+caretLineNumber, 
+onEdit, 
+onHistory 
+}: LevCodeEditorProps) => {
   const lines = contents.length ? contents : ['']
   const [activeRow, setActiveRow] = useState<number | null>(null)
   const editor = useRef<HTMLDivElement>(null)
@@ -86,7 +97,11 @@ export const LevCodeEditor = ({ filename, contents, typing, wrap, disableItemsEd
   const onTextKey = (event: KeyboardEvent<HTMLTextAreaElement>, row: number) => {
     if (event.nativeEvent.isComposing || event.altKey || event.metaKey || event.ctrlKey) return
     const input = event.currentTarget
-    const { selectionStart, selectionEnd, value } = input
+    const { 
+selectionStart, 
+selectionEnd, 
+value 
+} = input
     const { key } = event
 
     const editCommand = key === 'Enter' ? 'lineBreak' : key === 'Backspace' ? 'backward' : key === 'Delete' ? 'forward' : null

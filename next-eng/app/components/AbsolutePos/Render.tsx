@@ -4,7 +4,14 @@ import './Styles.sass'
 
 const toOffset = (offset: AbsolutePosProps['top']) => typeof offset === 'number' ? `${offset}%` : offset
 
-export const AbsolutePos = ({ top, left, bottom, right, className, children }: AbsolutePosProps) => {
+export const AbsolutePos = ({ 
+top, 
+left, 
+bottom, 
+right, 
+className, 
+children 
+}: AbsolutePosProps) => {
   return (
     <div
       className={className ? `absolute-pos ${className}` : 'absolute-pos'}

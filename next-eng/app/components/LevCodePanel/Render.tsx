@@ -15,7 +15,19 @@ import type { LevCodePanelProps } from './'
 import './Styles.sass'
 
 
-export const LevCodePanel = ({ files, initialTab = 0, caretLineNumber = 1, typed = false, focus = false, wrap = true, height, rowHeight, fontSize, className, disableItemsEdit = false }: LevCodePanelProps) => {
+export const LevCodePanel = ({ 
+files, 
+initialTab = 0, 
+caretLineNumber = 1, 
+typed = false, 
+focus = false, 
+wrap = true, 
+height, 
+rowHeight, 
+fontSize, 
+className, 
+disableItemsEdit = false 
+}: LevCodePanelProps) => {
   const id = useId()
   const [selected, setSelected] = useState<number | null>(null)
   const tabs = files.slice(0, 3)
@@ -26,8 +38,14 @@ export const LevCodePanel = ({ files, initialTab = 0, caretLineNumber = 1, typed
   const typedLength = useCodeTyping(multipliers, delays, typed)
   const introPending = typed && typedLength < multipliers.length
   const introCompleted = typed && !introPending
-  const { edits, edit, restore } = useCodeHistory(
-    introCompleted && multipliers.length > 0 ? introIndex : null, intro, disableItemsEdit,
+  const { 
+edits, 
+edit, 
+restore 
+} = useCodeHistory(
+    introCompleted && multipliers.length > 0 ? introIndex : null, 
+intro, 
+disableItemsEdit,
   )
 
   const activeIndex = selected !== null && tabs[selected] ? selected : introIndex

@@ -17,8 +17,7 @@ export const normalizeCodeLines = (contents: readonly ImageOrText[]): ImageOrTex
 
 export const getEditableCodeLines = (contents: readonly ImageOrText[]): EditableCodeLine[] =>
   normalizeCodeLines(contents).map((line) =>
-    typeof line !== 'string' && line.type === 'text' ? line.text : line,
-  )
+    typeof line !== 'string' && line.type === 'text' ? line.text : line,)
 
 export const getTypingMultipliers = (lines: readonly ImageOrText[]): number[] =>
   lines.flatMap<number>((line) => {
