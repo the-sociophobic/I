@@ -20,6 +20,7 @@ export const LevCodePanel = ({
   height,
   rowHeight,
   fontSize,
+  fontSizeMobile,
   className,
   disableItemsEdit = false
 }: LevCodePanelProps) => {
@@ -42,6 +43,7 @@ export const LevCodePanel = ({
           ? `calc(var(--row-height) * ${height})`
           : rowHeight === undefined ? undefined : `calc(var(--row-height) * ${rowHeight})`,
         '--code-font-size': fontSize === undefined ? undefined : `${fontSize}px`,
+        '--code-font-size-mobile': fontSizeMobile === undefined ? undefined : `${fontSizeMobile}px`,
       } as CSSProperties}
     >
       <LevCodeTabs

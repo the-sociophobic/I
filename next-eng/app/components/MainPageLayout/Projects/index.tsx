@@ -30,6 +30,7 @@ const Projects = ({ projects }: { projects: string[] }) => {
             key={project.id}
             files={[project.preview]}
             fontSize={17}
+            fontSizeMobile={15}
             className='mb-5'
             disableItemsEdit
           />

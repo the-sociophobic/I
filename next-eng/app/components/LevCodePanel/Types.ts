@@ -10,6 +10,7 @@ export type LevCodePanelProps = {
   height?: number
   rowHeight?: number
   fontSize?: number
+  fontSizeMobile?: number
   className?: string
   disableItemsEdit?: boolean
 }
