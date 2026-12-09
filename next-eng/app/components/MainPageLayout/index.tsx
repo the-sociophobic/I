@@ -21,7 +21,7 @@ const MainPageLayout: FC<Partial<MainPageLayoutProps>> = (config) => {
           <LevPanelReveal>
             <LevCodePanel
               files={title}
-              fontSize={17}
+              fontSize={19}
               // typed
               disableItemsEdit
             />

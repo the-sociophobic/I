@@ -11,19 +11,18 @@ const title: CodeFile[] = [
     speed: 1.4,
     contents: [
       { type: 'img', src: '/greenfrog.png', maxWidth: '100px', appearPixelated: true, duration: 5500 },
-      { type: 'text', text: '' },
-      { type: 'text', delay: 2000, text: '// 10 years I work in tech companies' },
-      { type: 'text', text: '' },
-      '// in Russia, Berlin, Switzerland, Armenia, UAE',
-      { type: 'text', text: '' },
-      '// I developed 3d-engine that works on any device: iOS, Windows, Android, etc',
-      { type: 'text', text: '' },
-      `// It is used for:
-- big-data
+      // { type: 'text', text: '' },
+      { type: 'text', delay: 2000, text: '// I have 10+ years experience in web development' },
+      // { type: 'text', text: '' },
+      '// I worked in Russia, Berlin, Switzerland, Armenia, UAE',
+      // { type: 'text', text: '' },
+      '// My passion is 3d development. I used it for:',
+      // { type: 'text', text: '' },
+      `- big-data
 - e-commerse
+- room editor
 - games
 `,
-      '// Check out My Projects !',
     ]
   },
 ]
