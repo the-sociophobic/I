@@ -1,6 +1,8 @@
 .lev__panel-wrap
   position: relative
   overflow: hidden
+  padding: var(--reveal-padding, 0)
+  margin: calc(-1 * var(--reveal-padding, 0))
 
   &[data-loaded='false']
     visibility: hidden
