@@ -66,4 +66,57 @@ export const projects: Project[] = [
       ]
     }
   },
+
+  {
+    id: 'splaces',
+    preview: {
+      name: 'splaces',
+      contents: [
+        '// Landing page',
+        '',
+        { type: 'button', title: 'Try', link: 'https://the-sociophobic.github.io/splaces', newTab: true },
+        '',
+        { type: 'img', src: '/splaces.jpg', maxWidth: '90%', appearPixelated: true }
+      ]
+    }
+  },
+  {
+    id: 'architekturno.ru',
+    preview: {
+      name: 'architekturno.ru',
+      contents: [
+        '// Landing page',
+        '',
+        { type: 'button', title: 'Try', link: 'https://architekturno.ru/', newTab: true },
+        '',
+        { type: 'img', src: '/architekturno.jpg', maxWidth: '90%', appearPixelated: true }
+      ]
+    }
+  },
+  {
+    id: 'New European Festival',
+    preview: {
+      name: 'New European Festival',
+      contents: [
+        '// Landing page',
+        '',
+        { type: 'button', title: 'Try', link: 'https://the-sociophobic.github.io/NET-logo', newTab: true },
+        '',
+        { type: 'img', src: '/NET-Logo.jpg', maxWidth: '90%', appearPixelated: true }
+      ]
+    }
+  },
+  {
+    id: 'Perfobufet',
+    preview: {
+      name: 'Perfobufet',
+      contents: [
+        '// Landing page',
+        '',
+        { type: 'button', title: 'Try', link: 'https://the-sociophobic.github.io/perfobufet', newTab: true },
+        '',
+        { type: 'img', src: '/perfobufet.jpg', maxWidth: '90%', appearPixelated: true }
+      ]
+    }
+  },
 ]
