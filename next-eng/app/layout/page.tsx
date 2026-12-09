@@ -6,5 +6,5 @@ import 'bootstrap/dist/css/bootstrap-utilities.css'
 import '../index.sass'
 
 export default function LayoutPage() {
-  return <MainPageLayout config={config} />
+  return <MainPageLayout {...config} />
 }

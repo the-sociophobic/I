@@ -1,5 +1,5 @@
 import { LevCodePanel } from '../../LevCodePanel'
-import { projects as allProjects } from '../Config'
+import { projects as allProjects } from './Config'
 
 const Projects = ({ projects }: { projects: string[] }) => (
   <div className='lev__projects'>

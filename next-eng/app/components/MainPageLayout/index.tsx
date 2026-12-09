@@ -1,10 +1,13 @@
+import { FC } from 'react'
+
 import { LevCodePanel } from '../LevCodePanel'
 import { LevPanelReveal } from '../LevCodePanel/Reveal'
 import Projects from './Projects'
-import defaultConfig, { type Config } from './Config'
+import defaultConfig from './Config'
+import { type MainPageLayoutProps } from './Types'
 
 
-const MainPageLayout = ({ config = {} }: { config?: Partial<Config> }) => {
+const MainPageLayout: FC<Partial<MainPageLayoutProps>> = (config) => {
   const {
     title,
     projects,
