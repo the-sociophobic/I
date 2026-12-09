@@ -195,6 +195,7 @@ value
           row={row}
           active={row === (typing ? lastRow : activeRow)}
           typing={typing}
+          disableItemsEdit={disableItemsEdit}
           wrap={wrap}
           onFocus={() => setActiveRow(row)}
           onEdit={(value, previousCaret, selectionStart) => {

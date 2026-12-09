@@ -7,6 +7,7 @@ export type CodeRowProps = {
   row: number
   active: boolean
   typing: boolean
+  disableItemsEdit: boolean
   wrap: boolean
   onFocus: () => void
   onEdit: (value: string, previousCaret: CodeCaret, selectionStart: number) => void

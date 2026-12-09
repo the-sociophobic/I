@@ -11,6 +11,7 @@ export const CodeRow = ({
   row,
   active,
   typing,
+  disableItemsEdit,
   wrap,
   onFocus,
   onEdit,
@@ -98,7 +99,7 @@ export const CodeRow = ({
                 key={side}
                 {...caretProps}
                 type='button'
-                disabled={typing}
+                disabled={typing || disableItemsEdit}
                 onClick={() => moveCaret({ row, column: side })}
               />
             )
