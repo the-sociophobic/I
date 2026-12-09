@@ -12,11 +12,11 @@ const title: CodeFile[] = [
     contents: [
       { type: 'img', src: '/greenfrog.png', maxWidth: '100px', appearPixelated: true, duration: 5000, imgRevealDelay: 1000 },
       // { type: 'text', text: '' },
-      { type: 'text', delay: 2000, text: '// I\'m a Web Developer with 10+ yrs experience' },
+      { type: 'text', delay: 2000, text: '// Web Developer, 10+ yrs experience' },
       // { type: 'text', text: '' },
-      '// I worked in Russia, Berlin, Switzerland, Armenia, UAE',
+      '// Russia, Germany, Switzerland, Armenia, UAE',
       // { type: 'text', text: '' },
-      '// My passion is web 3d. I used it for:',
+      '// Superpower – Web 3D. Applied to:',
       // { type: 'text', text: '' },
       `- big-data
 - e-commerse
