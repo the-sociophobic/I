@@ -33,6 +33,7 @@ export const CodeImage = ({
         alt={alt}
         trigger={firstShown}
         duration={duration}
+        imgRevealDelay={image.imgRevealDelay}
       />
     </div>
   )

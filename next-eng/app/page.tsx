@@ -4,7 +4,7 @@ import MainPageLayout from './components/MainPageLayout'
 
 import 'bootstrap/dist/css/bootstrap-grid.css'
 import 'bootstrap/dist/css/bootstrap-utilities.css'
-import './index.sass'
+import './styles/index.sass'
 
 
 export const metadata: Metadata = {

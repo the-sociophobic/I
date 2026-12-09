@@ -17,7 +17,8 @@ export const AppearingPixelatedImage = ({
   src,
   trigger,
   alt = '',
-  duration = DEFAULT_REVEAL_DURATION_MS
+  duration = DEFAULT_REVEAL_DURATION_MS,
+  imgRevealDelay = 0
 }: AppearingPixelatedImageProps) => {
   const image = useRef<HTMLImageElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -43,11 +44,12 @@ export const AppearingPixelatedImage = ({
       const step = (now: number) => {
         startTime ??= now
         const elapsed = now - startTime
-        const progress = Math.min(elapsed / duration, 1)
-        setProgress(progress)
+        const pixelProgress = Math.min(elapsed / duration, 1)
+        const imageProgress = Math.min(Math.max((elapsed - imgRevealDelay) / duration, 0), 1)
+        setProgress(imageProgress)
 
-        const hasLivePixels = pixels?.draw(elapsed, progress)
-        if (progress >= 1 && !hasLivePixels) return
+        const hasLivePixels = pixels?.draw(elapsed, pixelProgress)
+        if (imageProgress >= 1 && !hasLivePixels) return
         frame = window.requestAnimationFrame(step)
       }
       frame = window.requestAnimationFrame(step)
@@ -62,7 +64,7 @@ export const AppearingPixelatedImage = ({
       clearPixels?.()
       artwork.style.removeProperty('--reveal-progress')
     }
-  }, [src, trigger, duration])
+  }, [src, trigger, duration, imgRevealDelay])
 
   return (
     <div

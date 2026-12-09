@@ -10,9 +10,9 @@ const SPAWN_CONFIG = {
   },
   LONG: {
     pixelSizes: [4, 8],
-    lifetimeMs: 1000,
+    lifetimeMs: 800,
     lifetimeVariationMs: 1200,
-    pixelsPerSpawn: 10,
+    pixelsPerSpawn: 8,
     intervalMs: 100,
   },
 }

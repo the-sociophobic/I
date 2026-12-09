@@ -1,8 +1,11 @@
 import { SiteLoadedProvider } from './components/SiteLoaded'
+// import { Outfit } from 'next/font/google'
 
 import type { Metadata, Viewport } from 'next'
 
-import './globals.sass'
+import './styles/globals.sass'
+
+// const outfit = Outfit({ subsets: ['latin'], weight: '400', variable: '--font-outfit' })
 
 
 export const metadata: Metadata = {

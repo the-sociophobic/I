@@ -1,5 +1,12 @@
 @use 'sass:math'
 
+@font-face
+  font-family: 'Velthoven Black'
+  src: url('/fonts/velthoven-black/Velthoven Black.ttf') format('truetype')
+  font-style: normal
+  font-weight: 400
+  font-display: swap
+
 $container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1140px, xxl: 1320px)
 
 @mixin media-breakpoint-up($breakpoint)
@@ -28,6 +35,7 @@ $container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1140px, xxl: 1320px
   --container-width: 100%
   --container-padding: .75rem
   --title-size: clamp(36px, min(10vw, 8vh), 60px)
+  --gradient-vibrancy: 1.75
 
   @each $breakpoint, $width in $container-max-widths
     @include media-breakpoint-up($breakpoint)
@@ -38,6 +46,7 @@ $container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1140px, xxl: 1320px
   inset: 0
   z-index: -1
   pointer-events: none
+  filter: saturate(var(--gradient-vibrancy))
   background: radial-gradient(var(--gradient-shape, ellipse) at calc((100% - var(--container-width)) / 2 + var(--container-padding) + var(--title-size) * .195) 25%, #a0bdd3 0%, #aeade3 45%, #dec8f7 92%)
 
   @include media-breakpoint-down(md)
@@ -72,11 +81,13 @@ $container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1140px, xxl: 1320px
 
   &__title
     margin: 0 0 calc(var(--title-line-height) / 1.4)
-    font: bold var(--title-size)/var(--title-line-height) "JetBrains Mono", monospace
-    // font-family: "Space Grotesk", sans-serif
-    font-weight: 600
+    font: bold var(--title-size)/var(--title-line-height) 'Velthoven Black', serif
+    font-size: calc(var(--title-size) * 1.5)
+    // font-family: 'Space Grotesk', sans-serif
+    // font-weight: 600
+    font-weight: 400
     // font-size: clamp(40px, 5vw, 72px)
-    letter-spacing: -0.04em
+    // letter-spacing: -0.04em
     line-height: 1.1
     color: #24203f
     span

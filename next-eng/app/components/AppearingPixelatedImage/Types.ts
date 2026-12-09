@@ -3,4 +3,5 @@ export type AppearingPixelatedImageProps = {
   trigger: boolean
   alt?: string
   duration?: number
+  imgRevealDelay?: number
 }
