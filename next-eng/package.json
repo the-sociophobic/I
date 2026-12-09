@@ -6,8 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "deploy": "vercel --prod"
+    "lint": "eslint"
   },
   "dependencies": {
     "bootstrap": "5.3.3",
@@ -25,8 +24,7 @@
     "eslint-config-next": "16.4.6",
     "sass": "^1.108.2",
     "tailwindcss": "4.3.3",
-    "typescript": "^5",
-    "vercel": "68.9.0"
+    "typescript": "^5"
   },
   "packageManager": "yarn@1.22.22"
 }
