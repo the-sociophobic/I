@@ -1,12 +1,5 @@
 @use 'sass:math'
 
-@font-face
-  font-family: 'Velthoven Black'
-  src: url('/fonts/velthoven-black/Velthoven Black.ttf') format('truetype')
-  font-style: normal
-  font-weight: 400
-  font-display: swap
-
 $container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1140px, xxl: 1320px)
 
 @mixin media-breakpoint-up($breakpoint)
@@ -81,7 +74,7 @@ $container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1140px, xxl: 1320px
 
   &__title
     margin: 0 0 calc(var(--title-line-height) / 1.4)
-    font: bold var(--title-size)/var(--title-line-height) 'Velthoven Black', serif
+    font: bold var(--title-size)/var(--title-line-height) var(--font-velthoven-black), serif
     font-size: calc(var(--title-size) * 1.5)
     // font-family: 'Space Grotesk', sans-serif
     // font-weight: 600

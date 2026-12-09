@@ -1,9 +1,18 @@
 import { SiteLoadedProvider } from './components/SiteLoaded'
+import localFont from 'next/font/local'
 // import { Outfit } from 'next/font/google'
 
 import type { Metadata, Viewport } from 'next'
 
 import './styles/globals.sass'
+
+const velthovenBlack = localFont({
+  src: './fonts/Velthoven Black.ttf',
+  variable: '--font-velthoven-black',
+  display: 'block',
+  preload: true,
+  fallback: ['serif'],
+})
 
 // const outfit = Outfit({ subsets: ['latin'], weight: '400', variable: '--font-outfit' })
 
@@ -21,7 +30,7 @@ export const viewport: Viewport = {
 const RootLayout = ({ children }: LayoutProps<'/'>) => {
   return (
     <html lang='en'>
-      <body>
+      <body className={velthovenBlack.variable}>
         <div className='page-gradient' aria-hidden='true' />
         <SiteLoadedProvider>
           {children}
