@@ -1,5 +1,3 @@
-import { useEffect, useState } from 'react'
-
 import { AppearingPixelatedImage } from '../../../AppearingPixelatedImage'
 
 import { useFirstShown } from './useFirstShown'
@@ -11,26 +9,10 @@ export const CodeImage = ({
   alt,
   duration
 }: CodeImageProps) => {
-  const [imageLoaded, setImageLoaded] = useState(!image.loadAfterWindowLoad)
-
-  useEffect(() => {
-    const loadImage = () => setImageLoaded(true)
-    if (!image.loadAfterWindowLoad) return
-    if (document.readyState === 'complete') {
-      const timer = window.setTimeout(loadImage, 0)
-      return () => window.clearTimeout(timer)
-    }
-
-    window.addEventListener('load', loadImage, { once: true })
-    return () => window.removeEventListener('load', loadImage)
-  }, [image.loadAfterWindowLoad])
-
   const {
     ref,
     firstShown
   } = useFirstShown(image.appearPixelated === true)
-
-  if (!imageLoaded) return null
 
   if (!image.appearPixelated) {
     // eslint-disable-next-line @next/next/no-img-element

@@ -14,7 +14,7 @@ export const projects: Project[] = [
         '',
         { type: 'button', title: 'Try', link: 'https://kiss-graph.com', newTab: true },
         '',
-        { type: 'img', src: '/kiss-graph.jpg', maxWidth: '90%', appearPixelated: true, loadAfterWindowLoad: true }
+        { type: 'img', src: '/kiss-graph.jpg', maxWidth: '90%', appearPixelated: true }
       ]
     }
   },
@@ -31,7 +31,7 @@ export const projects: Project[] = [
         '',
         { type: 'button', title: 'Unreleased', newTab: true },
         '',
-        { type: 'img', src: '/Layout3d.jpg', maxWidth: '90%', appearPixelated: true, loadAfterWindowLoad: true }
+        { type: 'img', src: '/Layout3d.jpg', maxWidth: '90%', appearPixelated: true }
       ]
     }
   },
@@ -46,7 +46,7 @@ export const projects: Project[] = [
         '',
         { type: 'button', title: 'Try', link: 'https://the-sociophobic.github.io/Vilisov-BBD', newTab: true },
         '',
-        { type: 'img', src: '/UBI.jpg', maxWidth: '90%', appearPixelated: true, loadAfterWindowLoad: true }
+        { type: 'img', src: '/UBI.jpg', maxWidth: '90%', appearPixelated: true }
       ]
     }
   },
@@ -62,7 +62,7 @@ export const projects: Project[] = [
         '',
         { type: 'button', title: 'Unreleased' },
         '',
-        { type: 'img', src: '/Fabriq.jpg', maxWidth: '90%', appearPixelated: true, loadAfterWindowLoad: true }
+        { type: 'img', src: '/Fabriq.jpg', maxWidth: '90%', appearPixelated: true }
       ]
     }
   },
@@ -76,7 +76,7 @@ export const projects: Project[] = [
         '',
         { type: 'button', title: 'Try', link: 'https://the-sociophobic.github.io/splaces', newTab: true },
         '',
-        { type: 'img', src: '/splaces.jpg', maxWidth: '90%', appearPixelated: true, loadAfterWindowLoad: true }
+        { type: 'img', src: '/splaces.jpg', maxWidth: '90%', appearPixelated: true }
       ]
     }
   },
@@ -89,7 +89,7 @@ export const projects: Project[] = [
         '',
         { type: 'button', title: 'Try', link: 'https://architekturno.ru/', newTab: true },
         '',
-        { type: 'img', src: '/architekturno.jpg', maxWidth: '90%', appearPixelated: true, loadAfterWindowLoad: true }
+        { type: 'img', src: '/architekturno.jpg', maxWidth: '90%', appearPixelated: true }
       ]
     }
   },
@@ -102,7 +102,7 @@ export const projects: Project[] = [
         '',
         { type: 'button', title: 'Try', link: 'https://the-sociophobic.github.io/NET-logo', newTab: true },
         '',
-        { type: 'img', src: '/NET-Logo.jpg', maxWidth: '90%', appearPixelated: true, loadAfterWindowLoad: true }
+        { type: 'img', src: '/NET-Logo.jpg', maxWidth: '90%', appearPixelated: true }
       ]
     }
   },
@@ -115,7 +115,7 @@ export const projects: Project[] = [
         '',
         { type: 'button', title: 'Try', link: 'https://the-sociophobic.github.io/perfobufet', newTab: true },
         '',
-        { type: 'img', src: '/perfobufet.jpg', maxWidth: '90%', appearPixelated: true, loadAfterWindowLoad: true }
+        { type: 'img', src: '/perfobufet.jpg', maxWidth: '90%', appearPixelated: true }
       ]
     }
   },

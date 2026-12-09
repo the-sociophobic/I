@@ -93,6 +93,12 @@ $container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1140px, xxl: 1320px
 @include media-breakpoint-down(md)
   .lev__section
     justify-content: flex-start
+
+    &--intro
+      min-height: 110vh
+      min-height: 110svh
+      margin-bottom: 10svh
+
     &--top-padding
       padding-block: max(20svh, env(safe-area-inset-top)) max(4svh, env(safe-area-inset-bottom))
 
