@@ -7,8 +7,10 @@ import type { Metadata, Viewport } from 'next'
 import './styles/globals.sass'
 
 const velthovenBlack = localFont({
-  src: './fonts/Velthoven Black.ttf',
+  src: './fonts/Velthoven Black.woff2',
   variable: '--font-velthoven-black',
+  weight: '400',
+  style: 'normal',
   display: 'block',
   preload: true,
   fallback: ['serif'],
