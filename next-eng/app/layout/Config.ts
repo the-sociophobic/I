@@ -4,7 +4,7 @@ import type { Config } from '../components/MainPageLayout/Config'
 
 const id = 'layout'
 
-const files: CodeFile[] = [
+const title: CodeFile[] = [
   {
     name: 'index.ts',
     speed: 1.4,
@@ -27,47 +27,6 @@ const files: CodeFile[] = [
   },
 ]
 
-const projects: CodeFile[] = [
-  {
-    name: 'kiss-graph.com',
-    contents: [
-      '// Social 3d graph (in browser)',
-      '',
-      'My pet project. Users submit gossips about who kissed who)) Site renders it into interactive 3D graph',
-      'Real time render of 2k+ nodes. Can add new nodes and recalculate graph 3D structure',
-      '',
-      { type: 'button', title: 'Try', link: 'https://kiss-graph.com', newTab: true },
-      '',
-      { type: 'img', src: '/kiss-graph.jpg', maxWidth: '90%', appearPixelated: true }
-    ]
-  },
-  {
-    name: 'Artists UBI',
-    contents: [
-      '// Landing with 3D game (in browser)',
-      '',
-      'I developed simple 3D game for AR-theater promo',
-      '',
-      { type: 'button', title: 'Try', link: 'https://the-sociophobic.github.io/Vilisov-BBD', newTab: true },
-      '',
-      { type: 'img', src: '/UBI.jpg', maxWidth: '90%', appearPixelated: true }
-    ]
-  },
-  {
-    name: 'Fabriq',
-    contents: [
-      '// E-commerce platfotm with 3D interface (in browser)',
-      '',
-      'In 2023 I worked as a Web3D developer on NDA project. I made 3D visualization of 10k+ items. Wrote a lot of custom shaders and optimisations',
-      'All in all it looked like Assassin\'s Creed Animus))',
-      '',
-      { type: 'button', title: 'Unreleased' },
-      '',
-      { type: 'img', src: '/Fabriq.jpg', maxWidth: '90%', appearPixelated: true }
-    ]
-  },
-]
-
-const config: Partial<Config> = { id, files, projects }
+const config: Partial<Config> = { id, title, projects: ['kiss-graph.com', 'Artists UBI', 'Fabriq'] }
 
 export default config

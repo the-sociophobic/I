@@ -5,7 +5,7 @@ import type { Config } from './MainPageLayout/Config'
 import type { ImageOrText } from './LevCodePanel/codeFiles'
 
 const OpenGraphPage = async ({ config }: { config: Config }) => {
-  const intro = config.files[0]
+  const intro = config.title[0]
   const lines = intro?.contents ?? []
   const image = lines.find(line => typeof line !== 'string' && line.type === 'img')
   const imageData = image && typeof image !== 'string' && image.type === 'img'
