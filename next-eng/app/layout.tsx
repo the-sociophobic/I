@@ -22,6 +22,15 @@ const velthovenBlack = localFont({
 export const metadata: Metadata = {
   title: 'Lev Vasilev Portfolio',
   description: 'Lev Vasilev Portfolio',
+  openGraph: {
+    title: 'Lev Vasilev Portfolio',
+    description: 'Lev Vasilev Portfolio',
+    images: ['/og%20image.jpg'],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/og%20image.jpg'],
+  },
 }
 
 export const viewport: Viewport = {
