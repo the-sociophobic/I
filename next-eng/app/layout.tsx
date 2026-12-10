@@ -25,11 +25,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Lev Vasilev Portfolio',
     description: 'Lev Vasilev Portfolio',
-    images: ['/og%20image.jpg'],
+    images: ['/og-image.jpg'],
   },
   twitter: {
     card: 'summary_large_image',
-    images: ['/og%20image.jpg'],
+    images: ['/og-image.jpg'],
   },
 }
 
