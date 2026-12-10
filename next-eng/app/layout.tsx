@@ -20,6 +20,7 @@ const velthovenBlack = localFont({
 
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://i-am-lev.site'),
   title: 'Lev Vasilev Portfolio',
   description: 'Lev Vasilev Portfolio',
   openGraph: {
